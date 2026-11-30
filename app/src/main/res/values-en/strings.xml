@@ -12,7 +12,7 @@
     <string name="registro_subtitulo">Fill in your details to get started</string>
     <string name="nombre_label">Name</string>
     <string name="nombre_hint">Your name</string>
-    <string name="password_hint_registro">At least 6 characters</string>
+    <string name="password_hint_registro">At least 8 characters</string>
     <string name="confirmar_label">Confirm password</string>
     <string name="confirmar_hint">Repeat the password</string>
     <string name="btn_registrar">Sign up</string>
@@ -68,6 +68,8 @@
     <string name="idioma_label">Language</string>
     <string name="idioma_es">Español</string>
     <string name="idioma_en">English</string>
+    <string name="btn_restablecer">Reset to default</string>
+    <string name="msg_restablecido">Settings reset to default</string>
     <string name="btn_cerrar">Log out</string>
 
     <!-- Mensajes -->

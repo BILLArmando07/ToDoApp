@@ -125,6 +125,43 @@ class MainActivity5 : AppCompatActivity() {
             override fun onNothingSelected(parent: AdapterView<*>?) {}
         }
 
+        // ---- Restablecer configuración ----
+        findViewById<Button>(R.id.btnRestablecer).setOnClickListener {
+            sesion.restablecer()
+
+            // 1. Quitar listener temporalmente para evitar que dispare acciones de notificación
+            swNotif.setOnCheckedChangeListener(null)
+            swNotif.isChecked = sesion.notificacionesActivas() // valor por defecto: true
+            swNotif.setOnCheckedChangeListener { _, activo ->
+                sesion.guardarNotificaciones(activo)
+                if (activo) {
+                    if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.TIRAMISU &&
+                        ContextCompat.checkSelfPermission(this, Manifest.permission.POST_NOTIFICATIONS) != PackageManager.PERMISSION_GRANTED
+                    ) {
+                        pedirPermisoNotif.launch(Manifest.permission.POST_NOTIFICATIONS)
+                    } else {
+                        NotificacionesHelper.mostrarNotificacion(
+                            this,
+                            getString(R.string.notif_titulo),
+                            getString(R.string.notif_texto)
+                        )
+                    }
+                }
+            }
+
+            // 2. Restablecer tema oscuro por defecto (true / NIGHT_YES)
+            modoOscuroActual = sesion.modoOscuro()
+            AppCompatDelegate.setDefaultNightMode(AppCompatDelegate.MODE_NIGHT_YES)
+            btnCambiarTema.text = getString(R.string.modo_claro)
+
+            // 3. Restablecer idioma a español y spinner a posición 0
+            AppCompatDelegate.setApplicationLocales(LocaleListCompat.forLanguageTags("es"))
+            spIdioma.setSelection(0, false)
+
+            // 4. Toast de confirmación
+            Toast.makeText(this, getString(R.string.msg_restablecido), Toast.LENGTH_SHORT).show()
+        }
+
         findViewById<Button>(R.id.btnCerrar).setOnClickListener {
             sesion.cerrar()
             irALogin()

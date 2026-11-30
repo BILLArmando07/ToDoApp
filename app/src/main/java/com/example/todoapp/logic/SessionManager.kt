@@ -51,6 +51,16 @@ class SessionManager(context: Context) {
         }
     }
 
+    // Restablece solo las preferencias de notificaciones y modo oscuro (mantiene la sesión del userId activa)
+    fun restablecer() {
+        runBlocking {
+            store.edit { prefs ->
+                prefs.remove(KEY_NOTIF)
+                prefs.remove(KEY_OSCURO)
+            }
+        }
+    }
+
     // ---- Preferencias ----
     fun notificacionesActivas(): Boolean = try {
         runBlocking { store.data.first()[KEY_NOTIF] ?: true }

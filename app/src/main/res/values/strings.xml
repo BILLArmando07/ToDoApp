@@ -14,7 +14,7 @@
     <string name="registro_subtitulo">Llena tus datos para empezar</string>
     <string name="nombre_label">Nombre</string>
     <string name="nombre_hint">Tu nombre</string>
-    <string name="password_hint_registro">Mínimo 6 caracteres</string>
+    <string name="password_hint_registro">Mínimo 8 caracteres</string>
     <string name="confirmar_label">Confirmar contraseña</string>
     <string name="confirmar_hint">Repite la contraseña</string>
     <string name="btn_registrar">Registrarme</string>
@@ -70,6 +70,8 @@
     <string name="idioma_label">Idioma</string>
     <string name="idioma_es">Español</string>
     <string name="idioma_en">English</string>
+    <string name="btn_restablecer">Restablecer configuración</string>
+    <string name="msg_restablecido">Configuración restablecida</string>
     <string name="btn_cerrar">Cerrar sesión</string>
 
     <!-- Mensajes -->
