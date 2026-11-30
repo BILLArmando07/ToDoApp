@@ -17,11 +17,13 @@ import androidx.appcompat.app.AppCompatActivity
 import androidx.core.view.ViewCompat
 import androidx.core.view.WindowInsetsCompat
 import androidx.core.widget.doAfterTextChanged
+import androidx.lifecycle.lifecycleScope
 import com.example.todoapp.data.TareaEntity
 import com.example.todoapp.logic.Etiquetas
 import com.example.todoapp.logic.SessionManager
 import com.example.todoapp.logic.TareaRepository
 import com.example.todoapp.logic.irALogin
+import kotlinx.coroutines.launch
 
 class MainActivity3 : AppCompatActivity() {
 
@@ -31,7 +33,7 @@ class MainActivity3 : AppCompatActivity() {
     private lateinit var spFiltro: Spinner
     private lateinit var spOrden: Spinner
     private lateinit var tvContador: TextView
-    private var usuarioId = -1
+    private var usuarioId = ""
     private var tareas: List<TareaEntity> = emptyList()
     private val textos = mutableListOf<String>()
 
@@ -39,7 +41,7 @@ class MainActivity3 : AppCompatActivity() {
         super.onCreate(savedInstanceState)
 
         usuarioId = SessionManager(this).usuarioActual()
-        if (usuarioId == -1) {
+        if (usuarioId.isEmpty()) {
             irALogin()
             return
         }
@@ -61,8 +63,6 @@ class MainActivity3 : AppCompatActivity() {
         val btnNueva = findViewById<Button>(R.id.btnNueva)
         val tvAjustes = findViewById<TextView>(R.id.tvAjustes)
 
-        // Los menús MUESTRAN el texto traducido, pero para saber qué valor real eligió
-        // el usuario usamos la POSICIÓN (selectedItemPosition) en las listas de Etiquetas.
         spFiltro.adapter = ArrayAdapter(
             this, R.layout.spinner_item, Etiquetas.FILTROS.map { Etiquetas.filtro(this, it) }
         )
@@ -85,7 +85,9 @@ class MainActivity3 : AppCompatActivity() {
         spOrden.onItemSelectedListener = recargar
 
         lvTareas.setOnItemClickListener { _, _, position, _ ->
-            mostrarOpciones(tareas[position])
+            if (position in tareas.indices) {
+                mostrarOpciones(tareas[position])
+            }
         }
 
         btnNueva.setOnClickListener { startActivity(Intent(this, MainActivity4::class.java)) }
@@ -94,27 +96,27 @@ class MainActivity3 : AppCompatActivity() {
 
     override fun onResume() {
         super.onResume()
-        if (usuarioId != -1) cargarTareas()
+        if (usuarioId.isNotEmpty()) cargarTareas()
     }
 
     private fun cargarTareas() {
-        tareas = tareasRepo.listar(
-            usuarioId,
-            etBuscar.text.toString(),
-            Etiquetas.FILTROS[spFiltro.selectedItemPosition], // valor real (en español) del filtro
-            Etiquetas.ORDENES[spOrden.selectedItemPosition]   // valor real del orden
-        )
-        textos.clear()
-        for (t in tareas) {
-            // Lo guardado está en español; aquí se traduce solo para mostrarlo
-            val cat = Etiquetas.categoria(this, t.categoria)
-            val prio = Etiquetas.prioridad(this, t.prioridad)
-            val est = Etiquetas.estado(this, t.estado)
-            textos.add("${t.titulo}\n$cat · $prio · $est")
+        lifecycleScope.launch {
+            tareas = tareasRepo.listar(
+                usuarioId,
+                etBuscar.text.toString(),
+                Etiquetas.FILTROS[spFiltro.selectedItemPosition],
+                Etiquetas.ORDENES[spOrden.selectedItemPosition]
+            )
+            textos.clear()
+            for (t in tareas) {
+                val cat = Etiquetas.categoria(this@MainActivity3, t.categoria)
+                val prio = Etiquetas.prioridad(this@MainActivity3, t.prioridad)
+                val est = Etiquetas.estado(this@MainActivity3, t.estado)
+                textos.add("${t.titulo}\n$cat · $prio · $est")
+            }
+            adapter.notifyDataSetChanged()
+            tvContador.text = resources.getQuantityString(R.plurals.contador_tareas, tareas.size, tareas.size)
         }
-        adapter.notifyDataSetChanged()
-        // getQuantityString elige "1 tarea" o "2 tareas" (singular/plural) según el idioma
-        tvContador.text = resources.getQuantityString(R.plurals.contador_tareas, tareas.size, tareas.size)
     }
 
     private fun mostrarOpciones(tarea: TareaEntity) {
@@ -128,14 +130,20 @@ class MainActivity3 : AppCompatActivity() {
             .setItems(opciones) { _, cual ->
                 when (cual) {
                     0 -> {
-                        val nuevo = tareasRepo.siguienteEstado(tarea.estado)
-                        tareasRepo.actualizar(tarea.copy(estado = nuevo))
-                        cargarTareas()
-                        Toast.makeText(
-                            this,
-                            getString(R.string.toast_estado, Etiquetas.estado(this, nuevo)),
-                            Toast.LENGTH_SHORT
-                        ).show()
+                        lifecycleScope.launch {
+                            val nuevo = tareasRepo.siguienteEstado(tarea.estado)
+                            val err = tareasRepo.actualizar(tarea.copy(estado = nuevo))
+                            if (err != null) {
+                                Toast.makeText(this@MainActivity3, err, Toast.LENGTH_SHORT).show()
+                            } else {
+                                cargarTareas()
+                                Toast.makeText(
+                                    this@MainActivity3,
+                                    getString(R.string.toast_estado, Etiquetas.estado(this@MainActivity3, nuevo)),
+                                    Toast.LENGTH_SHORT
+                                ).show()
+                            }
+                        }
                     }
                     1 -> {
                         val intent = Intent(this, MainActivity4::class.java)
@@ -151,11 +159,16 @@ class MainActivity3 : AppCompatActivity() {
     private fun confirmarEliminar(tarea: TareaEntity) {
         AlertDialog.Builder(this)
             .setTitle(getString(R.string.eliminar_titulo))
-            // %1$s en strings.xml se reemplaza por el título de la tarea
             .setMessage(getString(R.string.eliminar_mensaje, tarea.titulo))
             .setPositiveButton(getString(R.string.op_eliminar)) { _, _ ->
-                tareasRepo.eliminar(tarea.id, usuarioId)
-                cargarTareas()
+                lifecycleScope.launch {
+                    val err = tareasRepo.eliminar(tarea.id, usuarioId)
+                    if (err != null) {
+                        Toast.makeText(this@MainActivity3, err, Toast.LENGTH_SHORT).show()
+                    } else {
+                        cargarTareas()
+                    }
+                }
             }
             .setNegativeButton(getString(R.string.cancelar), null)
             .show()

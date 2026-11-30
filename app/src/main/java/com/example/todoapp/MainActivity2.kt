@@ -9,9 +9,11 @@ import androidx.activity.enableEdgeToEdge
 import androidx.appcompat.app.AppCompatActivity
 import androidx.core.view.ViewCompat
 import androidx.core.view.WindowInsetsCompat
+import androidx.lifecycle.lifecycleScope
 import com.example.todoapp.logic.UserRepository
 import com.example.todoapp.logic.Validador
 import com.example.todoapp.logic.activarOjito
+import kotlinx.coroutines.launch
 
 class MainActivity2 : AppCompatActivity() {
     override fun onCreate(savedInstanceState: Bundle?) {
@@ -31,7 +33,6 @@ class MainActivity2 : AppCompatActivity() {
         val btnRegistrar = findViewById<Button>(R.id.btnRegistrar)
         val tvIrLogin = findViewById<TextView>(R.id.tvIrLogin)
 
-        // Un ojito en cada campo de contraseña
         etPassword.activarOjito()
         etConfirmar.activarOjito()
 
@@ -49,12 +50,19 @@ class MainActivity2 : AppCompatActivity() {
                 return@setOnClickListener
             }
 
-            val errorRegistro = usuarios.registrar(nombre, correo, password)
-            if (errorRegistro != null) {
-                Toast.makeText(this, errorRegistro, Toast.LENGTH_SHORT).show()
-            } else {
-                Toast.makeText(this, getString(R.string.msg_cuenta_creada), Toast.LENGTH_SHORT).show()
-                finish()
+            // Petición POST /users al servidor de Node.js en corrutina
+            lifecycleScope.launch {
+                btnRegistrar.isEnabled = false
+                val errorRegistro = usuarios.registrar(nombre, correo, password)
+                btnRegistrar.isEnabled = true
+
+                if (errorRegistro != null) {
+                    // Muestra el mensaje de error o código de respuesta HTTP (ej: HTTP 409, HTTP 400, HTTP 500)
+                    Toast.makeText(this@MainActivity2, errorRegistro, Toast.LENGTH_SHORT).show()
+                } else {
+                    Toast.makeText(this@MainActivity2, getString(R.string.msg_cuenta_creada), Toast.LENGTH_SHORT).show()
+                    finish()
+                }
             }
         }
 

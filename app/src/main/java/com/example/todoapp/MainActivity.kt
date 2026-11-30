@@ -22,14 +22,13 @@ class MainActivity : AppCompatActivity() {
         val sesion = SessionManager(this)
         val usuarios = UserRepository(this)
 
-        // Si ya había una sesión guardada (y ese usuario existe), saltamos al listado
         if (sesion.haySesion()) {
             if (usuarios.obtener(sesion.usuarioActual()) != null) {
                 startActivity(Intent(this, MainActivity3::class.java))
                 finish()
                 return
             } else {
-                sesion.cerrar() // la sesión era de un usuario que ya no existe
+                sesion.cerrar()
             }
         }
 
@@ -46,7 +45,6 @@ class MainActivity : AppCompatActivity() {
         val btnLogin = findViewById<Button>(R.id.btnLogin)
         val tvIrRegistro = findViewById<TextView>(R.id.tvIrRegistro)
 
-        // El ojito para ver/ocultar la contraseña
         etPassword.activarOjito()
 
         btnLogin.setOnClickListener {
@@ -66,7 +64,7 @@ class MainActivity : AppCompatActivity() {
             if (usuario == null) {
                 Toast.makeText(this, getString(R.string.err_login), Toast.LENGTH_SHORT).show()
             } else {
-                sesion.iniciar(usuario.id) // guardamos quién entró
+                sesion.iniciar(usuario.id)
                 startActivity(Intent(this, MainActivity3::class.java))
                 finish()
             }

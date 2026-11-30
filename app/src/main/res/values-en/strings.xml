@@ -79,7 +79,7 @@
     <string name="err_correo_invalido">The email is not valid</string>
     <string name="err_correo_login">Enter a valid email</string>
     <string name="err_password_vacia">Enter your password</string>
-    <string name="err_password_corta">The password must be at least 6 characters long</string>
+    <string name="err_password_corta">The password must be at least 8 characters long</string>
     <string name="err_password_no_coincide">Passwords do not match</string>
     <string name="err_correo_repetido">That email is already registered</string>
     <string name="err_login">Incorrect email or password</string>

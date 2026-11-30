@@ -4,9 +4,10 @@ import androidx.room.Entity
 import androidx.room.ForeignKey
 import androidx.room.Index
 import androidx.room.PrimaryKey
+import java.util.UUID
 
-// ForeignKey: cada tarea pertenece a un usuario. Si se borra el usuario,
-// sus tareas se borran solas (CASCADE). Eso evita tareas "huérfanas".
+// ForeignKey: cada tarea pertenece a un usuario (UUID String). Si se borra el usuario,
+// sus tareas se borran solas (CASCADE).
 @Entity(
     tableName = "tareas",
     foreignKeys = [ForeignKey(
@@ -15,11 +16,11 @@ import androidx.room.PrimaryKey
         childColumns = ["usuarioId"],
         onDelete = ForeignKey.CASCADE
     )],
-    indices = [Index("usuarioId")] // el índice hace más rápidas las búsquedas por usuario
+    indices = [Index("usuarioId")]
 )
 data class TareaEntity(
-    @PrimaryKey(autoGenerate = true) val id: Int = 0,
-    val usuarioId: Int = 0,
+    @PrimaryKey val id: String = UUID.randomUUID().toString(),
+    val usuarioId: String = "",
     val titulo: String = "",
     val prioridad: String = "Media",
     val categoria: String = "Escuela",

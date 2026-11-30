@@ -11,19 +11,25 @@ import androidx.activity.enableEdgeToEdge
 import androidx.appcompat.app.AppCompatActivity
 import androidx.core.view.ViewCompat
 import androidx.core.view.WindowInsetsCompat
+import androidx.lifecycle.lifecycleScope
+import com.example.todoapp.data.TareaEntity
 import com.example.todoapp.logic.Etiquetas
 import com.example.todoapp.logic.NotificacionesHelper
 import com.example.todoapp.logic.SessionManager
 import com.example.todoapp.logic.TareaRepository
 import com.example.todoapp.logic.Validador
 import com.example.todoapp.logic.irALogin
+import kotlinx.coroutines.launch
 
 class MainActivity4 : AppCompatActivity() {
+
+    private var tareaEditar: TareaEntity? = null
+
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
 
         val usuarioId = SessionManager(this).usuarioActual()
-        if (usuarioId == -1) {
+        if (usuarioId.isEmpty()) {
             irALogin()
             return
         }
@@ -46,7 +52,6 @@ class MainActivity4 : AppCompatActivity() {
 
         val repo = TareaRepository(this)
 
-        // Se muestran traducidos, pero lo que se guarda es el valor real (en español)
         spPrioridad.adapter = ArrayAdapter(
             this, R.layout.spinner_item, Etiquetas.PRIORIDADES.map { Etiquetas.prioridad(this, it) }
         )
@@ -57,22 +62,23 @@ class MainActivity4 : AppCompatActivity() {
             this, R.layout.spinner_item, Etiquetas.ESTADOS.map { Etiquetas.estado(this, it) }
         )
 
-        val tareaId = intent.getIntExtra("tareaId", -1)
-        val tareaEditar = if (tareaId != -1) repo.obtener(tareaId, usuarioId) else null
+        val tareaId = intent.getStringExtra("tareaId") ?: ""
 
-        if (tareaId != -1 && tareaEditar == null) {
-            Toast.makeText(this, getString(R.string.msg_tarea_no_encontrada), Toast.LENGTH_SHORT).show()
-            finish()
-            return
-        }
-
-        if (tareaEditar != null) {
-            tvTituloPantalla.text = getString(R.string.editar_tarea_titulo)
-            btnGuardar.text = getString(R.string.btn_guardar_cambios)
-            etTitulo.setText(tareaEditar.titulo)
-            spPrioridad.setSelection(Etiquetas.PRIORIDADES.indexOf(tareaEditar.prioridad))
-            spCategoria.setSelection(Etiquetas.CATEGORIAS.indexOf(tareaEditar.categoria))
-            spEstado.setSelection(Etiquetas.ESTADOS.indexOf(tareaEditar.estado))
+        if (tareaId.isNotEmpty()) {
+            lifecycleScope.launch {
+                tareaEditar = repo.obtener(tareaId, usuarioId)
+                if (tareaEditar == null) {
+                    Toast.makeText(this@MainActivity4, getString(R.string.msg_tarea_no_encontrada), Toast.LENGTH_SHORT).show()
+                    finish()
+                } else {
+                    tvTituloPantalla.text = getString(R.string.editar_tarea_titulo)
+                    btnGuardar.text = getString(R.string.btn_guardar_cambios)
+                    etTitulo.setText(tareaEditar!!.titulo)
+                    spPrioridad.setSelection(Etiquetas.PRIORIDADES.indexOf(tareaEditar!!.prioridad))
+                    spCategoria.setSelection(Etiquetas.CATEGORIAS.indexOf(tareaEditar!!.categoria))
+                    spEstado.setSelection(Etiquetas.ESTADOS.indexOf(tareaEditar!!.estado))
+                }
+            }
         }
 
         btnGuardar.setOnClickListener {
@@ -83,31 +89,43 @@ class MainActivity4 : AppCompatActivity() {
                 return@setOnClickListener
             }
 
-            // Con la posición del menú sacamos el valor real que se guarda en la base de datos
             val prioridad = Etiquetas.PRIORIDADES[spPrioridad.selectedItemPosition]
             val categoria = Etiquetas.CATEGORIAS[spCategoria.selectedItemPosition]
             val estado = Etiquetas.ESTADOS[spEstado.selectedItemPosition]
 
-            if (tareaEditar == null) {
-                repo.crear(usuarioId, titulo, prioridad, categoria, estado)
-                Toast.makeText(this, getString(R.string.msg_tarea_guardada), Toast.LENGTH_SHORT).show()
-                NotificacionesHelper.mostrarNotificacion(
-                    this,
-                    titulo.trim(),
-                    "${Etiquetas.categoria(this, categoria)} · ${Etiquetas.prioridad(this, prioridad)}"
-                )
-            } else {
-                repo.actualizar(
-                    tareaEditar.copy(
-                        titulo = titulo.trim(),
-                        prioridad = prioridad,
-                        categoria = categoria,
-                        estado = estado
+            lifecycleScope.launch {
+                btnGuardar.isEnabled = false
+                if (tareaEditar == null) {
+                    val errCrear = repo.crear(usuarioId, titulo, prioridad, categoria, estado)
+                    if (errCrear != null) {
+                        Toast.makeText(this@MainActivity4, errCrear, Toast.LENGTH_SHORT).show()
+                    } else {
+                        Toast.makeText(this@MainActivity4, getString(R.string.msg_tarea_guardada), Toast.LENGTH_SHORT).show()
+                        NotificacionesHelper.mostrarNotificacion(
+                            this@MainActivity4,
+                            titulo.trim(),
+                            "${Etiquetas.categoria(this@MainActivity4, categoria)} · ${Etiquetas.prioridad(this@MainActivity4, prioridad)}"
+                        )
+                        finish()
+                    }
+                } else {
+                    val errActualizar = repo.actualizar(
+                        tareaEditar!!.copy(
+                            titulo = titulo.trim(),
+                            prioridad = prioridad,
+                            categoria = categoria,
+                            estado = estado
+                        )
                     )
-                )
-                Toast.makeText(this, getString(R.string.msg_cambios_guardados), Toast.LENGTH_SHORT).show()
+                    if (errActualizar != null) {
+                        Toast.makeText(this@MainActivity4, errActualizar, Toast.LENGTH_SHORT).show()
+                    } else {
+                        Toast.makeText(this@MainActivity4, getString(R.string.msg_cambios_guardados), Toast.LENGTH_SHORT).show()
+                        finish()
+                    }
+                }
+                btnGuardar.isEnabled = true
             }
-            finish()
         }
 
         tvCancelar.setOnClickListener { finish() }
