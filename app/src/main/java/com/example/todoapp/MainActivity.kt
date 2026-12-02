@@ -14,6 +14,7 @@ import com.example.todoapp.logic.SessionManager
 import com.example.todoapp.logic.UserRepository
 import com.example.todoapp.logic.Validador
 import com.example.todoapp.logic.activarOjito
+import com.example.todoapp.logic.aplicarTemaConfigurado
 
 class MainActivity : AppCompatActivity() {
     override fun onCreate(savedInstanceState: Bundle?) {
@@ -73,5 +74,10 @@ class MainActivity : AppCompatActivity() {
         tvIrRegistro.setOnClickListener {
             startActivity(Intent(this, MainActivity2::class.java))
         }
+    }
+
+    override fun onResume() {
+        super.onResume()
+        aplicarTemaConfigurado()
     }
 }

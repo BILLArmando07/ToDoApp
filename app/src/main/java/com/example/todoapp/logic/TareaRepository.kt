@@ -56,7 +56,9 @@ class TareaRepository(context: Context) {
             resultado = resultado.filter { it.titulo.contains(texto, ignoreCase = true) }
         }
 
-        if (estado != "Todos") {
+        if (estado == "Crítica") {
+            resultado = resultado.filter { it.prioridad == "Crítica" }
+        } else if (estado != "Todos") {
             resultado = resultado.filter { it.estado == estado }
         }
 

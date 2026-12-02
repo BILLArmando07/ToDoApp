@@ -19,10 +19,12 @@ import androidx.core.view.WindowInsetsCompat
 import androidx.core.widget.doAfterTextChanged
 import androidx.lifecycle.lifecycleScope
 import com.example.todoapp.data.TareaEntity
+import com.example.todoapp.logic.BiometricAuthHelper
 import com.example.todoapp.logic.Etiquetas
 import com.example.todoapp.logic.SessionManager
 import com.example.todoapp.logic.ShakeDetector
 import com.example.todoapp.logic.TareaRepository
+import com.example.todoapp.logic.aplicarTemaConfigurado
 import com.example.todoapp.logic.irALogin
 import kotlinx.coroutines.launch
 
@@ -38,6 +40,7 @@ class MainActivity3 : AppCompatActivity() {
     private var usuarioId = ""
     private var tareas: List<TareaEntity> = emptyList()
     private val textos = mutableListOf<String>()
+    private var yaAutenticadoFiltroCritica = false
 
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
@@ -82,18 +85,42 @@ class MainActivity3 : AppCompatActivity() {
         lvTareas.emptyView = findViewById(R.id.tvVacio)
 
         etBuscar.doAfterTextChanged { cargarTareas() }
-        val recargar = object : AdapterView.OnItemSelectedListener {
+
+        spFiltro.onItemSelectedListener = object : AdapterView.OnItemSelectedListener {
+            override fun onItemSelected(parent: AdapterView<*>?, view: View?, position: Int, id: Long) {
+                val filtroElegido = Etiquetas.FILTROS[position]
+                if (filtroElegido == "Crítica" && !yaAutenticadoFiltroCritica) {
+                    BiometricAuthHelper.autenticar(this@MainActivity3) {
+                        yaAutenticadoFiltroCritica = true
+                        cargarTareas()
+                    }
+                } else {
+                    if (filtroElegido != "Crítica") {
+                        yaAutenticadoFiltroCritica = false
+                    }
+                    cargarTareas()
+                }
+            }
+            override fun onNothingSelected(parent: AdapterView<*>?) {}
+        }
+
+        spOrden.onItemSelectedListener = object : AdapterView.OnItemSelectedListener {
             override fun onItemSelected(parent: AdapterView<*>?, view: View?, position: Int, id: Long) {
                 cargarTareas()
             }
             override fun onNothingSelected(parent: AdapterView<*>?) {}
         }
-        spFiltro.onItemSelectedListener = recargar
-        spOrden.onItemSelectedListener = recargar
 
         lvTareas.setOnItemClickListener { _, _, position, _ ->
             if (position in tareas.indices) {
-                mostrarOpciones(tareas[position])
+                val tarea = tareas[position]
+                if (tarea.prioridad == "Crítica") {
+                    BiometricAuthHelper.autenticar(this) {
+                        mostrarOpciones(tarea)
+                    }
+                } else {
+                    mostrarOpciones(tarea)
+                }
             }
         }
 
@@ -104,6 +131,7 @@ class MainActivity3 : AppCompatActivity() {
     override fun onResume() {
         super.onResume()
         shakeDetector.iniciar()
+        aplicarTemaConfigurado()
         if (usuarioId.isNotEmpty()) cargarTareas()
     }
 
@@ -117,14 +145,12 @@ class MainActivity3 : AppCompatActivity() {
             Toast.makeText(this, "No hay tareas para completar", Toast.LENGTH_SHORT).show()
             return
         }
-        // Toma la primera tarea pendiente o la primera de la lista
         val tareaSeleccionada = tareas.firstOrNull { it.estado != "Completada" } ?: tareas.first()
 
         AlertDialog.Builder(this)
             .setTitle("¡Movimiento detectado!")
             .setMessage("¿Deseas completar la tarea \"${tareaSeleccionada.titulo}\"?")
             .setPositiveButton("Completar") { _, _ ->
-                // Actualizar la tarea en Room y servidor mediante TareaRepository
                 lifecycleScope.launch {
                     val tareaActualizada = tareaSeleccionada.copy(estado = "Completada")
                     val err = tareasRepo.actualizar(tareaActualizada)

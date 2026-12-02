@@ -13,6 +13,7 @@ import androidx.lifecycle.lifecycleScope
 import com.example.todoapp.logic.UserRepository
 import com.example.todoapp.logic.Validador
 import com.example.todoapp.logic.activarOjito
+import com.example.todoapp.logic.aplicarTemaConfigurado
 import kotlinx.coroutines.launch
 
 class MainActivity2 : AppCompatActivity() {
@@ -57,7 +58,6 @@ class MainActivity2 : AppCompatActivity() {
                 btnRegistrar.isEnabled = true
 
                 if (errorRegistro != null) {
-                    // Muestra el mensaje de error o código de respuesta HTTP (ej: HTTP 409, HTTP 400, HTTP 500)
                     Toast.makeText(this@MainActivity2, errorRegistro, Toast.LENGTH_SHORT).show()
                 } else {
                     Toast.makeText(this@MainActivity2, getString(R.string.msg_cuenta_creada), Toast.LENGTH_SHORT).show()
@@ -67,5 +67,10 @@ class MainActivity2 : AppCompatActivity() {
         }
 
         tvIrLogin.setOnClickListener { finish() }
+    }
+
+    override fun onResume() {
+        super.onResume()
+        aplicarTemaConfigurado()
     }
 }

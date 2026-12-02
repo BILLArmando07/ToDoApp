@@ -13,7 +13,7 @@ object Etiquetas {
     val PRIORIDADES = listOf("Crítica", "Alta", "Media", "Baja")
     val CATEGORIAS = listOf("Escuela", "Casa", "Personal")
     val ESTADOS = listOf("Pendiente", "En progreso", "Completada")
-    val FILTROS = listOf("Todos") + ESTADOS
+    val FILTROS = listOf("Todos", "Crítica") + ESTADOS
     val ORDENES = listOf("Más recientes", "Prioridad", "Título A-Z")
 
     // Textos que se muestran (getString toma el idioma actual del celular o de la app)
@@ -39,8 +39,11 @@ object Etiquetas {
         else -> valor
     }
 
-    fun filtro(ctx: Context, valor: String): String =
-        if (valor == "Todos") ctx.getString(R.string.filtro_todos) else estado(ctx, valor)
+    fun filtro(ctx: Context, valor: String): String = when (valor) {
+        "Todos" -> ctx.getString(R.string.filtro_todos)
+        "Crítica" -> ctx.getString(R.string.prio_critica)
+        else -> estado(ctx, valor)
+    }
 
     fun orden(ctx: Context, valor: String): String = when (valor) {
         "Prioridad" -> ctx.getString(R.string.orden_prioridad)
