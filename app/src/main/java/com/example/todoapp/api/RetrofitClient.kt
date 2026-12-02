@@ -10,7 +10,7 @@ object RetrofitClient {
 
     // BASE_URL: Constante centralizada con la dirección del servidor de la API REST real Node.js/Prisma.
     // Apunta a la IP de la laptop donde se ejecuta el servidor en el puerto 3000.
-    const val BASE_URL = "http://192.168.1.88:3000/"
+    const val BASE_URL = "http://192.168.1.101:3000/"
 
     // Interceptor de OkHttp que imprime en la ventana Logcat de Android Studio todos los encabezados y cuerpos
     // de las peticiones HTTP que envía la app y las respuestas que devuelve el servidor.

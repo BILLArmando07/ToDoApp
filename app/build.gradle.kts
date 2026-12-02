@@ -47,6 +47,9 @@ dependencies {
     implementation(libs.androidx.room.ktx)
     ksp(libs.androidx.room.compiler)
 
+    // Autenticación Biométrica (Huella Digital)
+    implementation(libs.androidx.biometric)
+
     // Cliente HTTP Retrofit + Converter Gson + Interceptor de logs OkHttp + Corrutinas
     implementation(libs.retrofit)
     implementation(libs.retrofit.converter.gson)

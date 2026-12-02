@@ -4,13 +4,13 @@ import android.content.Context
 import com.example.todoapp.R
 
 // IDEA CLAVE DE LOS IDIOMAS:
-// En la base de datos los valores se guardan SIEMPRE en español ("Alta", "Pendiente"...),
+// En la base de datos los valores se guardan SIEMPRE en español ("Crítica", "Alta", "Pendiente"...),
 // porque la lógica (ordenar, filtrar, cambiar de estado) depende de esos textos.
 // Lo que cambia con el idioma es solo lo que se MUESTRA en pantalla.
 // Esta clase traduce de "valor guardado" a "texto que se ve".
 object Etiquetas {
     // Valores guardados (no se traducen)
-    val PRIORIDADES = listOf("Alta", "Media", "Baja")
+    val PRIORIDADES = listOf("Crítica", "Alta", "Media", "Baja")
     val CATEGORIAS = listOf("Escuela", "Casa", "Personal")
     val ESTADOS = listOf("Pendiente", "En progreso", "Completada")
     val FILTROS = listOf("Todos") + ESTADOS
@@ -18,6 +18,7 @@ object Etiquetas {
 
     // Textos que se muestran (getString toma el idioma actual del celular o de la app)
     fun prioridad(ctx: Context, valor: String): String = when (valor) {
+        "Crítica" -> ctx.getString(R.string.prio_critica)
         "Alta" -> ctx.getString(R.string.prio_alta)
         "Media" -> ctx.getString(R.string.prio_media)
         "Baja" -> ctx.getString(R.string.prio_baja)

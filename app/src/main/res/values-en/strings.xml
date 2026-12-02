@@ -39,6 +39,7 @@
     <string name="eliminar_mensaje">Are you sure you want to delete “%1$s”?</string>
     <string name="cancelar">Cancel</string>
     <string name="toast_estado">Status: %1$s</string>
+    <string name="toast_shake">Filters reset and list refreshed on shake!</string>
 
     <!-- Crear / editar -->
     <string name="nueva_tarea_titulo">New task</string>
@@ -52,6 +53,7 @@
     <string name="btn_guardar_cambios">Save changes</string>
 
     <!-- Valores de las tareas -->
+    <string name="prio_critica">Critical (Fingerprint 🔒)</string>
     <string name="prio_alta">High</string>
     <string name="prio_media">Medium</string>
     <string name="prio_baja">Low</string>
@@ -88,9 +90,15 @@
     <string name="err_titulo_corto">The title must be at least 3 characters long</string>
     <string name="err_titulo_largo">The title is too long (60 max)</string>
 
-    <!-- Modo oscuro / claro -->
+    <!-- Modo oscuro / claro / doomsday -->
     <string name="modo_oscuro">Switch to dark mode</string>
     <string name="modo_claro">Switch to light mode</string>
+    <string name="tema_doomsday">Activate Avengers Doomsday Holiday Theme</string>
+
+    <!-- Biometría -->
+    <string name="bio_titulo">Biometric Authentication</string>
+    <string name="bio_subtitulo">Use your fingerprint to access Critical tasks</string>
+    <string name="msg_biometria_cancelada">Access denied: Fingerprint authentication required</string>
 
     <!-- Notificaciones -->
     <string name="notif_canal_nombre">Task reminders</string>

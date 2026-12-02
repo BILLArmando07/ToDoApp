@@ -41,6 +41,7 @@
     <string name="eliminar_mensaje">¿Seguro que quieres eliminar «%1$s»?</string>
     <string name="cancelar">Cancelar</string>
     <string name="toast_estado">Estado: %1$s</string>
+    <string name="toast_shake">¡Filtros restablecidos y lista actualizada al agitar!</string>
 
     <!-- Crear / editar -->
     <string name="nueva_tarea_titulo">Nueva tarea</string>
@@ -54,6 +55,7 @@
     <string name="btn_guardar_cambios">Guardar cambios</string>
 
     <!-- Valores de las tareas (se muestran traducidos) -->
+    <string name="prio_critica">Crítica (Huella 🔒)</string>
     <string name="prio_alta">Alta</string>
     <string name="prio_media">Media</string>
     <string name="prio_baja">Baja</string>
@@ -90,9 +92,15 @@
     <string name="err_titulo_corto">El título debe tener al menos 3 caracteres</string>
     <string name="err_titulo_largo">El título es muy largo (máximo 60)</string>
 
-    <!-- Modo oscuro / claro -->
+    <!-- Modo oscuro / claro / doomsday -->
     <string name="modo_oscuro">Cambiar a modo oscuro</string>
     <string name="modo_claro">Cambiar a modo claro</string>
+    <string name="tema_doomsday">Activar Tema Avengers Doomsday Navideño</string>
+
+    <!-- Biometría -->
+    <string name="bio_titulo">Autenticación Biométrica</string>
+    <string name="bio_subtitulo">Usa tu huella digital para acceder a tareas Críticas</string>
+    <string name="msg_biometria_cancelada">Acceso denegado: Se requiere autenticación por huella</string>
 
     <!-- Notificaciones -->
     <string name="notif_canal_nombre">Recordatorios de tareas</string>

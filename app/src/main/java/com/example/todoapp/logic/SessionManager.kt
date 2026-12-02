@@ -5,6 +5,7 @@ import androidx.datastore.core.DataStore
 import androidx.datastore.preferences.core.Preferences
 import androidx.datastore.preferences.core.booleanPreferencesKey
 import androidx.datastore.preferences.core.edit
+import androidx.datastore.preferences.core.intPreferencesKey
 import androidx.datastore.preferences.core.stringPreferencesKey
 import androidx.datastore.preferences.preferencesDataStore
 import kotlinx.coroutines.flow.first
@@ -21,6 +22,7 @@ class SessionManager(context: Context) {
         private val KEY_USER_ID = stringPreferencesKey("userId")
         private val KEY_NOTIF = booleanPreferencesKey("notificaciones")
         private val KEY_OSCURO = booleanPreferencesKey("modo_oscuro")
+        private val KEY_TEMA = intPreferencesKey("modo_tema")
     }
 
     // ---- Sesión ----
@@ -33,7 +35,6 @@ class SessionManager(context: Context) {
     }
 
     // Devuelve el UUID del usuario actual o cadena vacía si no hay sesión.
-    // Incluye try/catch para limpiar automáticamente valores viejos de tipo Integer que hayan quedado guardados.
     fun usuarioActual(): String = try {
         runBlocking { store.data.first()[KEY_USER_ID] ?: "" }
     } catch (e: Exception) {
@@ -51,12 +52,13 @@ class SessionManager(context: Context) {
         }
     }
 
-    // Restablece solo las preferencias de notificaciones y modo oscuro (mantiene la sesión del userId activa)
+    // Restablece solo las preferencias de notificaciones y tema
     fun restablecer() {
         runBlocking {
             store.edit { prefs ->
                 prefs.remove(KEY_NOTIF)
                 prefs.remove(KEY_OSCURO)
+                prefs.remove(KEY_TEMA)
             }
         }
     }
@@ -80,5 +82,21 @@ class SessionManager(context: Context) {
 
     fun guardarModoOscuro(oscuro: Boolean) {
         runBlocking { store.edit { it[KEY_OSCURO] = oscuro } }
+    }
+
+    // 0: Oscuro (Predeterminado), 1: Claro, 2: Avengers Doomsday Navideño
+    fun modoTema(): Int = try {
+        runBlocking { store.data.first()[KEY_TEMA] ?: 0 }
+    } catch (e: Exception) {
+        0
+    }
+
+    fun guardarModoTema(tema: Int) {
+        runBlocking {
+            store.edit { prefs ->
+                prefs[KEY_TEMA] = tema
+                prefs[KEY_OSCURO] = (tema == 0 || tema == 2)
+            }
+        }
     }
 }

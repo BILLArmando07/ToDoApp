@@ -21,6 +21,7 @@ import androidx.lifecycle.lifecycleScope
 import com.example.todoapp.data.TareaEntity
 import com.example.todoapp.logic.Etiquetas
 import com.example.todoapp.logic.SessionManager
+import com.example.todoapp.logic.ShakeDetector
 import com.example.todoapp.logic.TareaRepository
 import com.example.todoapp.logic.irALogin
 import kotlinx.coroutines.launch
@@ -33,6 +34,7 @@ class MainActivity3 : AppCompatActivity() {
     private lateinit var spFiltro: Spinner
     private lateinit var spOrden: Spinner
     private lateinit var tvContador: TextView
+    private lateinit var shakeDetector: ShakeDetector
     private var usuarioId = ""
     private var tareas: List<TareaEntity> = emptyList()
     private val textos = mutableListOf<String>()
@@ -52,6 +54,11 @@ class MainActivity3 : AppCompatActivity() {
             val bars = insets.getInsets(WindowInsetsCompat.Type.systemBars())
             v.setPadding(bars.left + 24, bars.top + 16, bars.right + 24, bars.bottom + 16)
             insets
+        }
+
+        // Sensor de movimiento: Al agitar el celular muestra el diálogo de confirmación del profesor
+        shakeDetector = ShakeDetector(this) {
+            showShakeConfirmation()
         }
 
         tareasRepo = TareaRepository(this)
@@ -96,7 +103,45 @@ class MainActivity3 : AppCompatActivity() {
 
     override fun onResume() {
         super.onResume()
+        shakeDetector.iniciar()
         if (usuarioId.isNotEmpty()) cargarTareas()
+    }
+
+    override fun onPause() {
+        super.onPause()
+        shakeDetector.detener()
+    }
+
+    private fun showShakeConfirmation() {
+        if (tareas.isEmpty()) {
+            Toast.makeText(this, "No hay tareas para completar", Toast.LENGTH_SHORT).show()
+            return
+        }
+        // Toma la primera tarea pendiente o la primera de la lista
+        val tareaSeleccionada = tareas.firstOrNull { it.estado != "Completada" } ?: tareas.first()
+
+        AlertDialog.Builder(this)
+            .setTitle("¡Movimiento detectado!")
+            .setMessage("¿Deseas completar la tarea \"${tareaSeleccionada.titulo}\"?")
+            .setPositiveButton("Completar") { _, _ ->
+                // Actualizar la tarea en Room y servidor mediante TareaRepository
+                lifecycleScope.launch {
+                    val tareaActualizada = tareaSeleccionada.copy(estado = "Completada")
+                    val err = tareasRepo.actualizar(tareaActualizada)
+                    if (err != null) {
+                        Toast.makeText(this@MainActivity3, err, Toast.LENGTH_SHORT).show()
+                    } else {
+                        cargarTareas()
+                        Toast.makeText(
+                            this@MainActivity3,
+                            "¡Tarea '${tareaSeleccionada.titulo}' completada!",
+                            Toast.LENGTH_SHORT
+                        ).show()
+                    }
+                }
+            }
+            .setNegativeButton("Cancelar", null)
+            .show()
     }
 
     private fun cargarTareas() {

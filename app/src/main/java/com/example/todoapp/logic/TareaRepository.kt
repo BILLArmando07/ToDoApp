@@ -68,9 +68,10 @@ class TareaRepository(context: Context) {
     }
 
     private fun rango(prioridad: String) = when (prioridad) {
-        "Alta" -> 0
-        "Media" -> 1
-        else -> 2
+        "Crítica" -> 0
+        "Alta" -> 1
+        "Media" -> 2
+        else -> 3
     }
 
     suspend fun obtener(id: String, usuarioId: String): TareaEntity? {

@@ -85,18 +85,28 @@ class MainActivity5 : AppCompatActivity() {
             }
         }
 
-        // ---- Modo Claro / Oscuro ----
+        // ---- Modo de Tema (Oscuro / Claro / Avengers Doomsday Navideño) ----
         val btnCambiarTema = findViewById<Button>(R.id.btnCambiarTema)
-        var modoOscuroActual = sesion.modoOscuro()
-        btnCambiarTema.text = getString(if (modoOscuroActual) R.string.modo_claro else R.string.modo_oscuro)
+        var temaActual = sesion.modoTema()
+
+        fun actualizarTextoTema() {
+            btnCambiarTema.text = when (temaActual) {
+                0 -> getString(R.string.modo_claro)
+                1 -> getString(R.string.tema_doomsday)
+                else -> getString(R.string.modo_oscuro)
+            }
+        }
+
+        actualizarTextoTema()
 
         btnCambiarTema.setOnClickListener {
-            modoOscuroActual = !modoOscuroActual
-            sesion.guardarModoOscuro(modoOscuroActual)
+            temaActual = (temaActual + 1) % 3
+            sesion.guardarModoTema(temaActual)
+            actualizarTextoTema()
+
             AppCompatDelegate.setDefaultNightMode(
-                if (modoOscuroActual) AppCompatDelegate.MODE_NIGHT_YES else AppCompatDelegate.MODE_NIGHT_NO
+                if (temaActual == 1) AppCompatDelegate.MODE_NIGHT_NO else AppCompatDelegate.MODE_NIGHT_YES
             )
-            btnCambiarTema.text = getString(if (modoOscuroActual) R.string.modo_claro else R.string.modo_oscuro)
         }
 
         // ---- Idioma ----
@@ -129,9 +139,8 @@ class MainActivity5 : AppCompatActivity() {
         findViewById<Button>(R.id.btnRestablecer).setOnClickListener {
             sesion.restablecer()
 
-            // 1. Quitar listener temporalmente para evitar que dispare acciones de notificación
             swNotif.setOnCheckedChangeListener(null)
-            swNotif.isChecked = sesion.notificacionesActivas() // valor por defecto: true
+            swNotif.isChecked = sesion.notificacionesActivas()
             swNotif.setOnCheckedChangeListener { _, activo ->
                 sesion.guardarNotificaciones(activo)
                 if (activo) {
@@ -149,16 +158,14 @@ class MainActivity5 : AppCompatActivity() {
                 }
             }
 
-            // 2. Restablecer tema oscuro por defecto (true / NIGHT_YES)
-            modoOscuroActual = sesion.modoOscuro()
+            temaActual = 0
+            sesion.guardarModoTema(0)
+            actualizarTextoTema()
             AppCompatDelegate.setDefaultNightMode(AppCompatDelegate.MODE_NIGHT_YES)
-            btnCambiarTema.text = getString(R.string.modo_claro)
 
-            // 3. Restablecer idioma a español y spinner a posición 0
             AppCompatDelegate.setApplicationLocales(LocaleListCompat.forLanguageTags("es"))
             spIdioma.setSelection(0, false)
 
-            // 4. Toast de confirmación
             Toast.makeText(this, getString(R.string.msg_restablecido), Toast.LENGTH_SHORT).show()
         }
 
