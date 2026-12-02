@@ -1,8 +1,10 @@
 package com.example.todoapp
 
 import android.content.Intent
+import android.graphics.drawable.GradientDrawable
 import android.os.Bundle
 import android.view.View
+import android.view.ViewGroup
 import android.widget.AdapterView
 import android.widget.ArrayAdapter
 import android.widget.Button
@@ -26,6 +28,7 @@ import com.example.todoapp.logic.ShakeDetector
 import com.example.todoapp.logic.TareaRepository
 import com.example.todoapp.logic.aplicarTemaConfigurado
 import com.example.todoapp.logic.irALogin
+import com.example.todoapp.logic.obtenerEstiloTarjetaTarea
 import kotlinx.coroutines.launch
 
 class MainActivity3 : AppCompatActivity() {
@@ -80,7 +83,21 @@ class MainActivity3 : AppCompatActivity() {
             this, R.layout.spinner_item, Etiquetas.ORDENES.map { Etiquetas.orden(this, it) }
         )
 
-        adapter = ArrayAdapter(this, R.layout.item_tarea, textos)
+        // Adaptador personalizado para estilizar cada tarjeta de la lista según el tema seleccionado
+        adapter = object : ArrayAdapter<String>(this, R.layout.item_tarea, textos) {
+            override fun getView(position: Int, convertView: View?, parent: ViewGroup): View {
+                val v = super.getView(position, convertView, parent) as TextView
+                val (cardBg, cardTxt) = obtenerEstiloTarjetaTarea(this@MainActivity3)
+                v.setTextColor(cardTxt)
+                val shape = GradientDrawable().apply {
+                    setColor(cardBg)
+                    cornerRadius = 16f
+                    setStroke(2, cardTxt)
+                }
+                v.background = shape
+                return v
+            }
+        }
         lvTareas.adapter = adapter
         lvTareas.emptyView = findViewById(R.id.tvVacio)
 
