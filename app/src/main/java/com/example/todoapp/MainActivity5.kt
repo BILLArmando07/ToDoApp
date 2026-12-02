@@ -23,6 +23,7 @@ import androidx.core.view.WindowInsetsCompat
 import com.example.todoapp.logic.NotificacionesHelper
 import com.example.todoapp.logic.SessionManager
 import com.example.todoapp.logic.UserRepository
+import com.example.todoapp.logic.aplicarTemaConfigurado
 import com.example.todoapp.logic.irALogin
 
 class MainActivity5 : AppCompatActivity() {
@@ -85,7 +86,7 @@ class MainActivity5 : AppCompatActivity() {
             }
         }
 
-        // ---- Modo de Tema (Oscuro / Claro / Avengers Doomsday Navideño) ----
+        // ---- Modo de Tema (Oscuro / Claro / Doomsday Navideño / GTA VI Vice City) ----
         val btnCambiarTema = findViewById<Button>(R.id.btnCambiarTema)
         var temaActual = sesion.modoTema()
 
@@ -93,6 +94,7 @@ class MainActivity5 : AppCompatActivity() {
             btnCambiarTema.text = when (temaActual) {
                 0 -> getString(R.string.modo_claro)
                 1 -> getString(R.string.tema_doomsday)
+                2 -> getString(R.string.tema_gta6)
                 else -> getString(R.string.modo_oscuro)
             }
         }
@@ -100,9 +102,10 @@ class MainActivity5 : AppCompatActivity() {
         actualizarTextoTema()
 
         btnCambiarTema.setOnClickListener {
-            temaActual = (temaActual + 1) % 3
+            temaActual = (temaActual + 1) % 4
             sesion.guardarModoTema(temaActual)
             actualizarTextoTema()
+            aplicarTemaConfigurado()
 
             AppCompatDelegate.setDefaultNightMode(
                 if (temaActual == 1) AppCompatDelegate.MODE_NIGHT_NO else AppCompatDelegate.MODE_NIGHT_YES
@@ -161,6 +164,7 @@ class MainActivity5 : AppCompatActivity() {
             temaActual = 0
             sesion.guardarModoTema(0)
             actualizarTextoTema()
+            aplicarTemaConfigurado()
             AppCompatDelegate.setDefaultNightMode(AppCompatDelegate.MODE_NIGHT_YES)
 
             AppCompatDelegate.setApplicationLocales(LocaleListCompat.forLanguageTags("es"))
@@ -173,5 +177,10 @@ class MainActivity5 : AppCompatActivity() {
             sesion.cerrar()
             irALogin()
         }
+    }
+
+    override fun onResume() {
+        super.onResume()
+        aplicarTemaConfigurado()
     }
 }
