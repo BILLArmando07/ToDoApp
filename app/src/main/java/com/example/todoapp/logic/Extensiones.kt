@@ -18,32 +18,33 @@ fun Activity.irALogin() {
     startActivity(intent)
 }
 
-// Estructura de colores por Tema:
-// 0 -> Modo Oscuro (#22160E)
-// 1 -> Modo Claro (#D9B98C)
-// 2 -> Avengers Doomsday Navideño (#0A2B1D Verde Esmeralda + #D4AF37 Oro + #8B0000 Carmesí)
-// 3 -> GTA VI Vice City (#180E29 Púrpura Índigo + #FF007A Magenta Neón + #00F0FF Turquesa)
+// Estructura de colores por Tema con ALTO CONTRASTE y excelente legibilidad:
+// 0 -> Modo Oscuro
+// 1 -> Modo Claro
+// 2 -> Doom (Avengers Doomsday Navideño)
+// 3 -> GTA 6 (GTA VI Vice City)
 fun Activity.aplicarTemaConfigurado() {
     val mainView = findViewById<View>(R.id.main) ?: return
     val tema = SessionManager(this).modoTema()
 
-    val (bgCol, txtCol, campoBg, btnBg, btnTxt) = when (tema) {
-        3 -> Tuple5("#180E29", "#FFFFFF", "#2A1647", "#FF007A", "#FFFFFF") // GTA VI
-        2 -> Tuple5("#0A2B1D", "#E0E0E0", "#123E2A", "#D4AF37", "#0A2B1D") // Doomsday Navideño
-        1 -> Tuple5("#D9B98C", "#2B1A0E", "#F2E6C8", "#6B3F0B", "#F2E6C8") // Modo Claro
-        else -> Tuple5("#22160E", "#F2E6C8", "#332216", "#C9A227", "#22160E") // Modo Oscuro
+    val (bgCol, txtCol, campoBg, hintCol, btnBg, btnTxt) = when (tema) {
+        3 -> Tuple6("#180E29", "#FFFFFF", "#2A1647", "#B888CF", "#FF007A", "#FFFFFF") // GTA 6
+        2 -> Tuple6("#0A2B1D", "#FFFFFF", "#123E2A", "#8FBBA3", "#D4AF37", "#071F15") // Doom
+        1 -> Tuple6("#F5EBE0", "#1A1008", "#FFFFFF", "#755E47", "#8C5311", "#FFFFFF") // Modo Claro
+        else -> Tuple6("#1F1812", "#F5EBE0", "#38291D", "#D0BCA0", "#C9A227", "#1A1008") // Modo Oscuro
     }
 
     mainView.setBackgroundColor(Color.parseColor(bgCol))
 
-    // Estiliza todos los elementos de la pantalla
-    aplicarEstiloRecursivo(mainView as? ViewGroup, txtCol, campoBg, btnBg, btnTxt)
+    // Estiliza todos los elementos de la pantalla de forma recursiva
+    aplicarEstiloRecursivo(mainView as? ViewGroup, txtCol, campoBg, hintCol, btnBg, btnTxt)
 }
 
-private data class Tuple5(
+private data class Tuple6(
     val bg: String,
     val txt: String,
     val campoBg: String,
+    val hintCol: String,
     val btnBg: String,
     val btnTxt: String
 )
@@ -52,6 +53,7 @@ private fun aplicarEstiloRecursivo(
     parent: ViewGroup?,
     txtCol: String,
     campoBg: String,
+    hintCol: String,
     btnBg: String,
     btnTxt: String
 ) {
@@ -61,6 +63,7 @@ private fun aplicarEstiloRecursivo(
         when (child) {
             is EditText -> {
                 child.setTextColor(Color.parseColor(txtCol))
+                child.setHintTextColor(Color.parseColor(hintCol))
                 val shape = GradientDrawable().apply {
                     setColor(Color.parseColor(campoBg))
                     cornerRadius = 16f
@@ -81,7 +84,7 @@ private fun aplicarEstiloRecursivo(
                     child.setTextColor(Color.parseColor(txtCol))
                 }
             }
-            is ViewGroup -> aplicarEstiloRecursivo(child, txtCol, campoBg, btnBg, btnTxt)
+            is ViewGroup -> aplicarEstiloRecursivo(child, txtCol, campoBg, hintCol, btnBg, btnTxt)
         }
     }
 }
