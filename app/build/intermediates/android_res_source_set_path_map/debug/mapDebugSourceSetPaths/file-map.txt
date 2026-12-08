@@ -1,0 +1,8 @@
+com.example.todoapp-pngs-0 C:\Users\jjej4\AndroidStudioProjects\ToDoApp\app\build\generated\res\pngs\debug
+com.example.todoapp-updated_navigation_xml-1 C:\Users\jjej4\AndroidStudioProjects\ToDoApp\app\build\generated\updated_navigation_xml\debug
+com.example.todoapp-packageDebugResources-2 C:\Users\jjej4\AndroidStudioProjects\ToDoApp\app\build\intermediates\incremental\debug\packageDebugResources\merged.dir
+com.example.todoapp-packageDebugResources-3 C:\Users\jjej4\AndroidStudioProjects\ToDoApp\app\build\intermediates\incremental\debug\packageDebugResources\stripped.dir
+com.example.todoapp-debug-4 C:\Users\jjej4\AndroidStudioProjects\ToDoApp\app\build\intermediates\merged_res\debug\mergeDebugResources
+com.example.todoapp-debug-5 C:\Users\jjej4\AndroidStudioProjects\ToDoApp\app\src\debug\res
+com.example.todoapp-main-6 C:\Users\jjej4\AndroidStudioProjects\ToDoApp\app\src\main\res
+gradleHome-0 C:\Users\jjej4\.gradle

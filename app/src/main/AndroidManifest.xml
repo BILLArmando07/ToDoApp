@@ -1,12 +1,23 @@
 <?xml version="1.0" encoding="utf-8"?>
+<!-- MANIFIESTO PRINCIPAL DE LA APLICACIÓN ANDROID -->
+<!-- Declara permisos de sistema, configuración de aplicación, servicios y registro de Activities -->
 <manifest xmlns:android="http://schemas.android.com/apk/res/android"
     xmlns:tools="http://schemas.android.com/tools">
 
-    <!-- Permisos de red e Internet necesarios para comunicarse con la API REST -->
+    <!-- PERMISO 1: Permite a la aplicación realizar solicitudes de red HTTP/HTTPS a la API REST -->
     <uses-permission android:name="android.permission.INTERNET" />
+
+    <!-- PERMISO 2: Permite verificar el estado de la conexión Wi-Fi/Datos móviles para reaccionar ante falta de internet -->
     <uses-permission android:name="android.permission.ACCESS_NETWORK_STATE" />
+
+    <!-- PERMISO 3: Permite enviar notificaciones locales en el área de estado para Android 13+ (API 33) -->
     <uses-permission android:name="android.permission.POST_NOTIFICATIONS" />
 
+    <!--
+        ¿Por qué android:usesCleartextTraffic="true"?: Permite tráfico HTTP no cifrado.
+        Es indispensable porque el servidor de pruebas Node.js/Prisma se ejecuta localmente en
+        la red del profesor usando el protocolo "http://" en lugar de un certificado SSL "https://".
+    -->
     <application
         android:name=".TodoApp"
         android:allowBackup="true"
@@ -18,7 +29,8 @@
         android:supportsRtl="true"
         android:usesCleartextTraffic="true"
         android:theme="@style/Theme.ToDoApp">
-        <!-- Hace que Android recuerde el idioma que se eligió dentro de la app -->
+
+        <!-- Servicio de AndroidX para recordar dinámicamente el idioma seleccionado dentro de la app -->
         <service
             android:name="androidx.appcompat.app.AppLocalesMetadataHolderService"
             android:enabled="false"
@@ -27,28 +39,37 @@
                 android:name="autoStoreLocales"
                 android:value="true" />
         </service>
+
+        <!-- Activity de Lanzamiento Principal (Login) -->
         <activity
             android:name=".MainActivity"
             android:exported="true"
             android:windowSoftInputMode="adjustResize">
             <intent-filter>
                 <action android:name="android.intent.action.MAIN" />
-
                 <category android:name="android.intent.category.LAUNCHER" />
             </intent-filter>
         </activity>
+
+        <!-- Pantalla de Registro -->
         <activity
             android:name=".MainActivity2"
             android:exported="false"
             android:windowSoftInputMode="adjustResize" />
+
+        <!-- Pantalla Principal de Lista de Tareas -->
         <activity
             android:name=".MainActivity3"
             android:exported="false"
             android:windowSoftInputMode="adjustResize" />
+
+        <!-- Pantalla de Crear / Editar Tarea -->
         <activity
             android:name=".MainActivity4"
             android:exported="false"
             android:windowSoftInputMode="adjustResize" />
+
+        <!-- Pantalla de Ajustes y Configuraciones -->
         <activity
             android:name=".MainActivity5"
             android:exported="false"

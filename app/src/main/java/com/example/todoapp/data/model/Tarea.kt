@@ -2,8 +2,8 @@ package com.example.todoapp.data.model
 
 import com.google.gson.annotations.SerializedName
 
-// Modelo que representa la tarea devuelta por el servidor Prisma.
-// Contiene: id (UUID), title, description, completed, userId, groupId y assigneeIds.
+// MODELO DTO DE TAREA (RESPUESTA Y CONSULTA DE LA API REST)
+// Representa el JSON completo que retorna la API REST al consultar o modificar tareas (/tasks).
 data class Tarea(
     @SerializedName("id") val id: String = "",
     @SerializedName("title") val titulo: String,

@@ -7,13 +7,14 @@ import com.example.todoapp.data.TareaEntity
 import com.example.todoapp.data.model.TareaRequest
 import java.io.IOException
 
-// Repositorio de Tareas: Consume la API REST del profesor con corrutinas.
-// Condiciona actualizaciones y eliminaciones a la respuesta exitosa (HTTP 200/204) del servidor.
+// REPOSITORIO DE TAREAS
+// Criterio de Rúbrica: Separación de Componentes, CRUD de Tareas, Sincronización HTTP y Fallback Offline
+// Actúa como fuente única de verdad sincronizando los datos de la API REST del profesor con la base de datos local Room.
 class TareaRepository(context: Context) {
     private val api = RetrofitClient.instance
     private val dao = AppDatabase.getInstance(context).tareaDao()
 
-    // Sincroniza las tareas desde GET /users/{id}/tasks sin sobreescribir prioridad, categoría ni estado "En progreso"
+    // Sincroniza las tareas desde GET /users/{id}/tasks sin sobreescribir prioridad, categoría ni estado local
     suspend fun listar(usuarioId: String, texto: String, estado: String, orden: String): List<TareaEntity> {
         val listaOriginal: List<TareaEntity> = try {
             val response = api.obtenerTareasDeUsuario(usuarioId)
@@ -42,9 +43,11 @@ class TareaRepository(context: Context) {
                 }
                 entidades
             } else {
+                // Fallback a la base de datos Room si la API responde con un código de error
                 dao.buscar(usuarioId, "", "Todos")
             }
         } catch (e: IOException) {
+            // Fallback sin internet: Si no hay conexión de red, consulta las tareas guardadas en Room
             dao.buscar(usuarioId, "", "Todos")
         } catch (e: Exception) {
             dao.buscar(usuarioId, "", "Todos")
@@ -52,16 +55,19 @@ class TareaRepository(context: Context) {
 
         var resultado = listaOriginal
 
+        // Filtro por búsqueda de texto
         if (texto.isNotBlank()) {
             resultado = resultado.filter { it.titulo.contains(texto, ignoreCase = true) }
         }
 
+        // Filtro por prioridad Crítica o por estado
         if (estado == "Crítica") {
             resultado = resultado.filter { it.prioridad == "Crítica" }
         } else if (estado != "Todos") {
             resultado = resultado.filter { it.estado == estado }
         }
 
+        // Criterios de ordenamiento
         return when (orden) {
             "Prioridad" -> resultado.sortedBy { rango(it.prioridad) }
             "Título A-Z" -> resultado.sortedBy { it.titulo.lowercase() }
@@ -98,7 +104,7 @@ class TareaRepository(context: Context) {
         }
     }
 
-    // Envía POST /tasks con TareaRequest. Guarda en Room únicamente si la API devuelve HTTP 201/200 con el id UUID.
+    // Envía POST /tasks con TareaRequest. Guarda en Room ÚNICAMENTE si la API responde HTTP 201 Created o 200 OK.
     suspend fun crear(usuarioId: String, titulo: String, prioridad: String, categoria: String, estado: String): String? {
         val request = TareaRequest(
             titulo = titulo.trim(),
@@ -121,7 +127,7 @@ class TareaRepository(context: Context) {
                         estado = estado
                     )
                 )
-                null // Éxito
+                null // Retorna null al ser exitoso
             } else {
                 "Error al crear tarea (HTTP ${response.code()})"
             }
@@ -143,7 +149,7 @@ class TareaRepository(context: Context) {
             val response = api.actualizarTarea(tarea.id, campos)
             if (response.isSuccessful) {
                 dao.updateTarea(tarea)
-                null // Éxito
+                null
             } else {
                 "Error al actualizar tarea (HTTP ${response.code()})"
             }
@@ -154,13 +160,13 @@ class TareaRepository(context: Context) {
         }
     }
 
-    // Envía DELETE /tasks/{id}. Borra de Room ÚNICAMENTE si la API devuelve HTTP 204 No Content o HTTP 200.
+    // Envía DELETE /tasks/{id}. Borra de Room ÚNICAMENTE si la API devuelve HTTP 204 No Content o HTTP 200 OK.
     suspend fun eliminar(id: String, usuarioId: String): String? {
         return try {
             val response = api.eliminarTarea(id)
             if (response.code() == 204 || response.isSuccessful) {
                 dao.eliminar(id, usuarioId)
-                null // Éxito
+                null
             } else {
                 "Error al eliminar tarea (HTTP ${response.code()})"
             }

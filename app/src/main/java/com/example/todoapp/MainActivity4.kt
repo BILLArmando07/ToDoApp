@@ -23,6 +23,8 @@ import com.example.todoapp.logic.aplicarTemaConfigurado
 import com.example.todoapp.logic.irALogin
 import kotlinx.coroutines.launch
 
+// PANTALLA DE CREACIÓN Y EDICIÓN DE TAREAS
+// Criterio de la Rúbrica: Formulario con Validación, Petición POST/PATCH con Retrofit y Protección Biométrica
 class MainActivity4 : AppCompatActivity() {
 
     private var tareaEditar: TareaEntity? = null
@@ -56,6 +58,7 @@ class MainActivity4 : AppCompatActivity() {
 
         repo = TareaRepository(this)
 
+        // Carga de opciones en los Spinners traduciendo las etiquetas
         spPrioridad.adapter = ArrayAdapter(
             this, R.layout.spinner_item, Etiquetas.PRIORIDADES.map { Etiquetas.prioridad(this, it) }
         )
@@ -68,6 +71,7 @@ class MainActivity4 : AppCompatActivity() {
 
         val tareaId = intent.getStringExtra("tareaId") ?: ""
 
+        // Si recibimos un ID de tarea, significa que entramos en MODO EDICIÓN
         if (tareaId.isNotEmpty()) {
             lifecycleScope.launch {
                 tareaEditar = repo.obtener(tareaId, usuarioId)
@@ -87,6 +91,7 @@ class MainActivity4 : AppCompatActivity() {
 
         btnGuardar.setOnClickListener {
             val titulo = etTitulo.text.toString()
+            // 1. Validar longitud y formato del título
             val error = Validador.validarTarea(this, titulo)
             if (error != null) {
                 etTitulo.error = error
@@ -97,7 +102,7 @@ class MainActivity4 : AppCompatActivity() {
             val categoria = Etiquetas.CATEGORIAS[spCategoria.selectedItemPosition]
             val estado = Etiquetas.ESTADOS[spEstado.selectedItemPosition]
 
-            // Si la tarea seleccionada es "Crítica", exige huella digital para poder guardar
+            // 2. PROTECCIÓN BIOMÉTRICA: Si se asigna o edita una tarea con prioridad "Crítica", exige huella digital
             if (prioridad == "Crítica" || tareaEditar?.prioridad == "Crítica") {
                 BiometricAuthHelper.autenticar(this) {
                     ejecutarGuardado(usuarioId, titulo, prioridad, categoria, estado)
@@ -110,10 +115,12 @@ class MainActivity4 : AppCompatActivity() {
         tvCancelar.setOnClickListener { finish() }
     }
 
+    // Ejecuta la llamada asíncrona a la API REST (POST para crear o PATCH para editar)
     private fun ejecutarGuardado(usuarioId: String, titulo: String, prioridad: String, categoria: String, estado: String) {
         lifecycleScope.launch {
             btnGuardar.isEnabled = false
             if (tareaEditar == null) {
+                // Petición POST /tasks
                 val errCrear = repo.crear(usuarioId, titulo, prioridad, categoria, estado)
                 if (errCrear != null) {
                     Toast.makeText(this@MainActivity4, errCrear, Toast.LENGTH_SHORT).show()
@@ -127,6 +134,7 @@ class MainActivity4 : AppCompatActivity() {
                     finish()
                 }
             } else {
+                // Petición PATCH /tasks/{id}
                 val errActualizar = repo.actualizar(
                     tareaEditar!!.copy(
                         titulo = titulo.trim(),

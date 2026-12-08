@@ -92,11 +92,10 @@
     <string name="err_titulo_corto">El título debe tener al menos 3 caracteres</string>
     <string name="err_titulo_largo">El título es muy largo (máximo 60)</string>
 
-    <!-- Modo oscuro / claro / doomsday / gta6 -->
+    <!-- Modo oscuro / claro / doomsday -->
     <string name="modo_oscuro">Cambiar a modo oscuro</string>
     <string name="modo_claro">Cambiar a modo claro</string>
-    <string name="tema_doomsday">Activar Tema Avengers Doomsday Navideño</string>
-    <string name="tema_gta6">Activar Tema GTA VI Vice City</string>
+    <string name="tema_doomsday">Cambiar a Tema Doom</string>
 
     <!-- Biometría -->
     <string name="bio_titulo">Autenticación Biométrica</string>

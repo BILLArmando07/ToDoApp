@@ -1,4 +1,7 @@
 <?xml version="1.0" encoding="utf-8"?>
+<!-- LAYOUT DE LA PANTALLA DE LOGIN (MainActivity.kt) -->
+<!-- Criterio de Rúbrica: Experiencia de Usuario, Adaptabilidad a Teclados y Accesibilidad -->
+<!-- ScrollView con fillViewport="true": Asegura que los campos no queden tapados cuando se despliega el teclado virtual -->
 <ScrollView xmlns:android="http://schemas.android.com/apk/res/android"
     android:id="@+id/main"
     android:layout_width="match_parent"
@@ -13,6 +16,7 @@
         android:gravity="center_vertical"
         android:padding="24dp">
 
+        <!-- Logo de la app con contentDescription para Accesibilidad -->
         <ImageView
             android:id="@+id/ivLogo"
             android:layout_width="72dp"

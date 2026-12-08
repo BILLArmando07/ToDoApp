@@ -1,0 +1,34 @@
+[
+    {
+        "merged": "C:\\Users\\jjej4\\.gradle\\daemon\\9.6.0\\com.example.todoapp-mergeDebugResources-46:\\layout\\activity_main2.xml",
+        "source": "C:\\Users\\jjej4\\.gradle\\daemon\\9.6.0\\com.example.todoapp-main-49:\\layout\\activity_main2.xml"
+    },
+    {
+        "merged": "C:\\Users\\jjej4\\.gradle\\daemon\\9.6.0\\com.example.todoapp-mergeDebugResources-46:\\layout\\activity_main5.xml",
+        "source": "C:\\Users\\jjej4\\.gradle\\daemon\\9.6.0\\com.example.todoapp-main-49:\\layout\\activity_main5.xml"
+    },
+    {
+        "merged": "C:\\Users\\jjej4\\.gradle\\daemon\\9.6.0\\com.example.todoapp-mergeDebugResources-46:\\layout\\item_tarea.xml",
+        "source": "C:\\Users\\jjej4\\.gradle\\daemon\\9.6.0\\com.example.todoapp-main-49:\\layout\\item_tarea.xml"
+    },
+    {
+        "merged": "C:\\Users\\jjej4\\.gradle\\daemon\\9.6.0\\com.example.todoapp-mergeDebugResources-46:\\layout\\activity_main3.xml",
+        "source": "C:\\Users\\jjej4\\.gradle\\daemon\\9.6.0\\com.example.todoapp-main-49:\\layout\\activity_main3.xml"
+    },
+    {
+        "merged": "C:\\Users\\jjej4\\.gradle\\daemon\\9.6.0\\com.example.todoapp-mergeDebugResources-46:\\layout\\spinner_item.xml",
+        "source": "C:\\Users\\jjej4\\.gradle\\daemon\\9.6.0\\com.example.todoapp-main-49:\\layout\\spinner_item.xml"
+    },
+    {
+        "merged": "com.example.todoapp-mergeDebugResources-46:/layout/spinner_item.xml",
+        "source": "com.example.todoapp-main-49:/layout/spinner_item.xml"
+    },
+    {
+        "merged": "C:\\Users\\jjej4\\.gradle\\daemon\\9.6.0\\com.example.todoapp-mergeDebugResources-46:\\layout\\activity_main4.xml",
+        "source": "C:\\Users\\jjej4\\.gradle\\daemon\\9.6.0\\com.example.todoapp-main-49:\\layout\\activity_main4.xml"
+    },
+    {
+        "merged": "C:\\Users\\jjej4\\.gradle\\daemon\\9.6.0\\com.example.todoapp-mergeDebugResources-46:\\layout\\activity_main.xml",
+        "source": "C:\\Users\\jjej4\\.gradle\\daemon\\9.6.0\\com.example.todoapp-main-49:\\layout\\activity_main.xml"
+    }
+]

@@ -31,6 +31,8 @@ import com.example.todoapp.logic.irALogin
 import com.example.todoapp.logic.obtenerEstiloTarjetaTarea
 import kotlinx.coroutines.launch
 
+// PANTALLA PRINCIPAL DE LISTA DE TAREAS
+// Criterio de la Rúbrica: CRUD completo de tareas, Sensores (Acelerómetro y Huella) y Asincronía con Corrutinas
 class MainActivity3 : AppCompatActivity() {
 
     private lateinit var tareasRepo: TareaRepository
@@ -48,6 +50,7 @@ class MainActivity3 : AppCompatActivity() {
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
 
+        // 1. Verificación de sesión: Si no hay usuario autenticado, redirige al Login
         usuarioId = SessionManager(this).usuarioActual()
         if (usuarioId.isEmpty()) {
             irALogin()
@@ -62,7 +65,8 @@ class MainActivity3 : AppCompatActivity() {
             insets
         }
 
-        // Sensor de movimiento: Al agitar el celular muestra el diálogo de confirmación del profesor
+        // 2. SENSOR 1: Acelerómetro (ShakeDetector)
+        // ¿Por qué aquí?: Al agitar el celular, despliega el diálogo de confirmación para completar una tarea
         shakeDetector = ShakeDetector(this) {
             showShakeConfirmation()
         }
@@ -76,6 +80,7 @@ class MainActivity3 : AppCompatActivity() {
         val btnNueva = findViewById<Button>(R.id.btnNueva)
         val tvAjustes = findViewById<TextView>(R.id.tvAjustes)
 
+        // Carga los Spinners de Filtro y Orden traduciendo sus nombres
         spFiltro.adapter = ArrayAdapter(
             this, R.layout.spinner_item, Etiquetas.FILTROS.map { Etiquetas.filtro(this, it) }
         )
@@ -83,7 +88,7 @@ class MainActivity3 : AppCompatActivity() {
             this, R.layout.spinner_item, Etiquetas.ORDENES.map { Etiquetas.orden(this, it) }
         )
 
-        // Adaptador personalizado para estilizar cada tarjeta de la lista según el tema seleccionado
+        // Adaptador personalizado para la ListView que aplica el tema y bordes dinámicos a las tarjetas
         adapter = object : ArrayAdapter<String>(this, R.layout.item_tarea, textos) {
             override fun getView(position: Int, convertView: View?, parent: ViewGroup): View {
                 val v = super.getView(position, convertView, parent) as TextView
@@ -103,6 +108,7 @@ class MainActivity3 : AppCompatActivity() {
 
         etBuscar.doAfterTextChanged { cargarTareas() }
 
+        // SENSOR 2 / BIOMETRÍA EN FILTRO: Si selecciona el filtro "Crítica", exige huella digital
         spFiltro.onItemSelectedListener = object : AdapterView.OnItemSelectedListener {
             override fun onItemSelected(parent: AdapterView<*>?, view: View?, position: Int, id: Long) {
                 val filtroElegido = Etiquetas.FILTROS[position]
@@ -128,6 +134,7 @@ class MainActivity3 : AppCompatActivity() {
             override fun onNothingSelected(parent: AdapterView<*>?) {}
         }
 
+        // BIOMETRÍA AL ABRIR TAREA CRÍTICA: Exige huella si la tarea tiene prioridad "Crítica"
         lvTareas.setOnItemClickListener { _, _, position, _ ->
             if (position in tareas.indices) {
                 val tarea = tareas[position]
@@ -147,16 +154,17 @@ class MainActivity3 : AppCompatActivity() {
 
     override fun onResume() {
         super.onResume()
-        shakeDetector.iniciar()
+        shakeDetector.iniciar() // Activa el sensor de agitar al volver a la pantalla
         aplicarTemaConfigurado()
         if (usuarioId.isNotEmpty()) cargarTareas()
     }
 
     override fun onPause() {
         super.onPause()
-        shakeDetector.detener()
+        shakeDetector.detener() // Desactiva el sensor al salir de la pantalla para ahorrar batería
     }
 
+    // Diálogo emergente activado por el movimiento brusco (Sensor 1 Acelerómetro)
     private fun showShakeConfirmation() {
         if (tareas.isEmpty()) {
             Toast.makeText(this, "No hay tareas para completar", Toast.LENGTH_SHORT).show()
@@ -187,6 +195,7 @@ class MainActivity3 : AppCompatActivity() {
             .show()
     }
 
+    // Carga asíncrona de la lista de tareas comunicándose con la API REST y Room
     private fun cargarTareas() {
         lifecycleScope.launch {
             tareas = tareasRepo.listar(
@@ -207,6 +216,7 @@ class MainActivity3 : AppCompatActivity() {
         }
     }
 
+    // Diálogo contextual para Cambiar Estado, Editar o Eliminar tareas
     private fun mostrarOpciones(tarea: TareaEntity) {
         val opciones = arrayOf(
             getString(R.string.op_cambiar_estado),
@@ -244,6 +254,7 @@ class MainActivity3 : AppCompatActivity() {
             .show()
     }
 
+    // Confirmación para eliminar tareas de la API REST y Room
     private fun confirmarEliminar(tarea: TareaEntity) {
         AlertDialog.Builder(this)
             .setTitle(getString(R.string.eliminar_titulo))

@@ -3,20 +3,21 @@ package com.example.todoapp.logic
 import android.content.Context
 import com.example.todoapp.R
 
-// IDEA CLAVE DE LOS IDIOMAS:
-// En la base de datos los valores se guardan SIEMPRE en español ("Crítica", "Alta", "Pendiente"...),
-// porque la lógica (ordenar, filtrar, cambiar de estado) depende de esos textos.
-// Lo que cambia con el idioma es solo lo que se MUESTRA en pantalla.
-// Esta clase traduce de "valor guardado" a "texto que se ve".
+// MÓDULO DE TRADUCCIÓN Y MAPEO DE ETIQUETAS MULTIIDIOMA
+// Criterio de Rúbrica: Soporte de Idiomas y Accesibilidad
+// ¿Por qué los valores de las listas están fijos en español?:
+// En la base de datos Room y en la API REST, los valores de consulta, filtrado u ordenamiento se guardan SIEMPRE
+// en español ("Crítica", "Alta", "Pendiente"...) para no romper las consultas SQL ni las peticiones HTTP al cambiar de idioma.
+// Esta clase convierte dinámicamente esos valores de base de datos a recursos traducidos (strings.xml / values-en/strings.xml) en pantalla.
 object Etiquetas {
-    // Valores guardados (no se traducen)
+    // Valores fijos de almacenamiento en Room y API REST (no se traducen)
     val PRIORIDADES = listOf("Crítica", "Alta", "Media", "Baja")
     val CATEGORIAS = listOf("Escuela", "Casa", "Personal")
     val ESTADOS = listOf("Pendiente", "En progreso", "Completada")
     val FILTROS = listOf("Todos", "Crítica") + ESTADOS
     val ORDENES = listOf("Más recientes", "Prioridad", "Título A-Z")
 
-    // Textos que se muestran (getString toma el idioma actual del celular o de la app)
+    // Métodos de conversión que obtienen el String traducido según la configuración regional activa
     fun prioridad(ctx: Context, valor: String): String = when (valor) {
         "Crítica" -> ctx.getString(R.string.prio_critica)
         "Alta" -> ctx.getString(R.string.prio_alta)

@@ -1,0 +1,58 @@
+[
+    {
+        "merged": "C:\\Users\\jjej4\\.gradle\\daemon\\9.6.0\\com.example.todoapp-debug-47:\\layout_activity_main3.xml.flat",
+        "source": "C:\\Users\\jjej4\\.gradle\\daemon\\9.6.0\\com.example.todoapp-main-49:\\layout\\activity_main3.xml"
+    },
+    {
+        "merged": "C:\\Users\\jjej4\\.gradle\\daemon\\9.6.0\\com.example.todoapp-debug-47:\\drawable_ic_visibility_off.xml.flat",
+        "source": "C:\\Users\\jjej4\\.gradle\\daemon\\9.6.0\\com.example.todoapp-main-49:\\drawable\\ic_visibility_off.xml"
+    },
+    {
+        "merged": "C:\\Users\\jjej4\\.gradle\\daemon\\9.6.0\\com.example.todoapp-debug-47:\\layout_item_tarea.xml.flat",
+        "source": "C:\\Users\\jjej4\\.gradle\\daemon\\9.6.0\\com.example.todoapp-main-49:\\layout\\item_tarea.xml"
+    },
+    {
+        "merged": "C:\\Users\\jjej4\\.gradle\\daemon\\9.6.0\\com.example.todoapp-debug-47:\\layout_activity_main2.xml.flat",
+        "source": "C:\\Users\\jjej4\\.gradle\\daemon\\9.6.0\\com.example.todoapp-main-49:\\layout\\activity_main2.xml"
+    },
+    {
+        "merged": "C:\\Users\\jjej4\\.gradle\\daemon\\9.6.0\\com.example.todoapp-debug-47:\\xml_data_extraction_rules.xml.flat",
+        "source": "C:\\Users\\jjej4\\.gradle\\daemon\\9.6.0\\com.example.todoapp-main-49:\\xml\\data_extraction_rules.xml"
+    },
+    {
+        "merged": "C:\\Users\\jjej4\\.gradle\\daemon\\9.6.0\\com.example.todoapp-debug-47:\\xml_backup_rules.xml.flat",
+        "source": "C:\\Users\\jjej4\\.gradle\\daemon\\9.6.0\\com.example.todoapp-main-49:\\xml\\backup_rules.xml"
+    },
+    {
+        "merged": "C:\\Users\\jjej4\\.gradle\\daemon\\9.6.0\\com.example.todoapp-debug-47:\\layout_spinner_item.xml.flat",
+        "source": "C:\\Users\\jjej4\\.gradle\\daemon\\9.6.0\\com.example.todoapp-main-49:\\layout\\spinner_item.xml"
+    },
+    {
+        "merged": "C:\\Users\\jjej4\\.gradle\\daemon\\9.6.0\\com.example.todoapp-debug-47:\\layout_activity_main.xml.flat",
+        "source": "C:\\Users\\jjej4\\.gradle\\daemon\\9.6.0\\com.example.todoapp-main-49:\\layout\\activity_main.xml"
+    },
+    {
+        "merged": "C:\\Users\\jjej4\\.gradle\\daemon\\9.6.0\\com.example.todoapp-debug-47:\\drawable_bg_campo.xml.flat",
+        "source": "C:\\Users\\jjej4\\.gradle\\daemon\\9.6.0\\com.example.todoapp-main-49:\\drawable\\bg_campo.xml"
+    },
+    {
+        "merged": "com.example.todoapp-debug-47:/layout_spinner_item.xml.flat",
+        "source": "com.example.todoapp-main-49:/layout/spinner_item.xml"
+    },
+    {
+        "merged": "C:\\Users\\jjej4\\.gradle\\daemon\\9.6.0\\com.example.todoapp-debug-47:\\layout_activity_main5.xml.flat",
+        "source": "C:\\Users\\jjej4\\.gradle\\daemon\\9.6.0\\com.example.todoapp-main-49:\\layout\\activity_main5.xml"
+    },
+    {
+        "merged": "C:\\Users\\jjej4\\.gradle\\daemon\\9.6.0\\com.example.todoapp-debug-47:\\layout_activity_main4.xml.flat",
+        "source": "C:\\Users\\jjej4\\.gradle\\daemon\\9.6.0\\com.example.todoapp-main-49:\\layout\\activity_main4.xml"
+    },
+    {
+        "merged": "C:\\Users\\jjej4\\.gradle\\daemon\\9.6.0\\com.example.todoapp-debug-47:\\drawable_ic_visibility.xml.flat",
+        "source": "C:\\Users\\jjej4\\.gradle\\daemon\\9.6.0\\com.example.todoapp-main-49:\\drawable\\ic_visibility.xml"
+    },
+    {
+        "merged": "C:\\Users\\jjej4\\.gradle\\daemon\\9.6.0\\com.example.todoapp-debug-47:\\drawable_avengers.png.flat",
+        "source": "C:\\Users\\jjej4\\.gradle\\daemon\\9.6.0\\com.example.todoapp-main-49:\\drawable\\avengers.png"
+    }
+]

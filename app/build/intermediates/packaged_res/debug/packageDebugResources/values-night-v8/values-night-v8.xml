@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <color name="acento">#C9A227</color>
+    <color name="cuero">#3A2415</color>
+    <color name="texto_fondo">#F2E6C8</color>
+    <color name="texto_suave">#C8B58A</color>
+    <style name="Base.Theme.ToDoApp" parent="Theme.Material3.DayNight.NoActionBar">
+        
+        
+    </style>
+</resources>

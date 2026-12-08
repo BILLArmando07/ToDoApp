@@ -1,0 +1,107 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <color name="acento">#6B3F0B</color>
+    <color name="black">#FF000000</color>
+    <color name="borde">#8B6B43</color>
+    <color name="cuero">#D9B98C</color>
+    <color name="dorado">#C9A227</color>
+    <color name="pergamino">#F2E6C8</color>
+    <color name="texto_fondo">#2B1A0E</color>
+    <color name="texto_suave">#5A4026</color>
+    <color name="tinta">#2B1A0E</color>
+    <color name="white">#FFFFFFFF</color>
+    <plurals name="contador_tareas">
+        <item quantity="one">%d tarea</item>
+        <item quantity="other">%d tareas</item>
+    </plurals>
+    <string name="ajustes">Ajustes</string>
+    <string name="app_name" translatable="false">ToDoApp</string>
+    <string name="bio_subtitulo">Usa tu huella digital para acceder a tareas Críticas</string>
+    <string name="bio_titulo">Autenticación Biométrica</string>
+    <string name="btn_cerrar">Cerrar sesión</string>
+    <string name="btn_guardar_cambios">Guardar cambios</string>
+    <string name="btn_guardar_tarea">Guardar tarea</string>
+    <string name="btn_login">Iniciar sesión</string>
+    <string name="btn_nueva">+ Nueva tarea</string>
+    <string name="btn_registrar">Registrarme</string>
+    <string name="btn_restablecer">Restablecer configuración</string>
+    <string name="buscar_hint">Buscar tarea...</string>
+    <string name="cancelar">Cancelar</string>
+    <string name="cat_casa">Casa</string>
+    <string name="cat_escuela">Escuela</string>
+    <string name="cat_personal">Personal</string>
+    <string name="categoria_label">Categoría</string>
+    <string name="config_titulo">Configuraciones</string>
+    <string name="confirmar_hint">Repite la contraseña</string>
+    <string name="confirmar_label">Confirmar contraseña</string>
+    <string name="correo_hint">correo@ejemplo.com</string>
+    <string name="correo_label">Correo electrónico</string>
+    <string name="editar_tarea_titulo">Editar tarea</string>
+    <string name="eliminar_mensaje">¿Seguro que quieres eliminar «%1$s»?</string>
+    <string name="eliminar_titulo">Eliminar tarea</string>
+    <string name="err_correo_invalido">El correo no es válido</string>
+    <string name="err_correo_login">Escribe un correo válido</string>
+    <string name="err_correo_repetido">Ese correo ya está registrado</string>
+    <string name="err_login">Correo o contraseña incorrectos</string>
+    <string name="err_nombre">Escribe tu nombre</string>
+    <string name="err_password_corta">La contraseña debe tener al menos 8 caracteres</string>
+    <string name="err_password_no_coincide">Las contraseñas no coinciden</string>
+    <string name="err_password_vacia">Escribe tu contraseña</string>
+    <string name="err_titulo_corto">El título debe tener al menos 3 caracteres</string>
+    <string name="err_titulo_largo">El título es muy largo (máximo 60)</string>
+    <string name="estado_completada">Completada</string>
+    <string name="estado_en_progreso">En progreso</string>
+    <string name="estado_label">Estado</string>
+    <string name="estado_pendiente">Pendiente</string>
+    <string name="filtro_todos">Todos</string>
+    <string name="idioma_en">English</string>
+    <string name="idioma_es">Español</string>
+    <string name="idioma_label">Idioma</string>
+    <string name="lista_titulo">Mis tareas</string>
+    <string name="lista_vacia">No hay tareas que mostrar.\nToca + Nueva tarea para agregar una.</string>
+    <string name="login_sin_cuenta">¿No tienes cuenta? Regístrate</string>
+    <string name="login_subtitulo">Organiza tus pendientes del día</string>
+    <string name="modo_claro">Cambiar a modo claro</string>
+    <string name="modo_oscuro">Cambiar a modo oscuro</string>
+    <string name="msg_biometria_cancelada">Acceso denegado: Se requiere autenticación por huella</string>
+    <string name="msg_cambios_guardados">Cambios guardados</string>
+    <string name="msg_cuenta_creada">Cuenta creada, ya puedes iniciar sesión</string>
+    <string name="msg_restablecido">Configuración restablecida</string>
+    <string name="msg_tarea_guardada">Tarea guardada</string>
+    <string name="msg_tarea_no_encontrada">No se encontró la tarea</string>
+    <string name="nombre_hint">Tu nombre</string>
+    <string name="nombre_label">Nombre</string>
+    <string name="notif_canal_desc">Avisos de tus tareas pendientes</string>
+    <string name="notif_canal_nombre">Recordatorios de tareas</string>
+    <string name="notif_permiso_negado">Activa el permiso de notificaciones en ajustes</string>
+    <string name="notif_texto">Ya te avisaremos cuando tengas tareas pendientes.</string>
+    <string name="notif_titulo">Notificaciones activadas</string>
+    <string name="notificaciones">Notificaciones</string>
+    <string name="nueva_tarea_titulo">Nueva tarea</string>
+    <string name="op_cambiar_estado">Cambiar estado</string>
+    <string name="op_editar">Editar</string>
+    <string name="op_eliminar">Eliminar</string>
+    <string name="orden_prioridad">Prioridad</string>
+    <string name="orden_recientes">Más recientes</string>
+    <string name="orden_titulo">Título A-Z</string>
+    <string name="password_hint_registro">Mínimo 8 caracteres</string>
+    <string name="password_label">Contraseña</string>
+    <string name="prio_alta">Alta</string>
+    <string name="prio_baja">Baja</string>
+    <string name="prio_critica">Crítica (Huella 🔒)</string>
+    <string name="prio_media">Media</string>
+    <string name="prioridad_label">Prioridad</string>
+    <string name="registro_con_cuenta">¿Ya tienes cuenta? Inicia sesión</string>
+    <string name="registro_subtitulo">Llena tus datos para empezar</string>
+    <string name="registro_titulo">Crear cuenta</string>
+    <string name="tema_doomsday">Cambiar a Tema Doom</string>
+    <string name="titulo_hint">¿Qué tienes que hacer?</string>
+    <string name="titulo_label">Título</string>
+    <string name="toast_estado">Estado: %1$s</string>
+    <string name="toast_shake">¡Filtros restablecidos y lista actualizada al agitar!</string>
+    <style name="Base.Theme.ToDoApp" parent="Theme.Material3.DayNight.NoActionBar">
+        
+        
+    </style>
+    <style name="Theme.ToDoApp" parent="Base.Theme.ToDoApp"/>
+</resources>

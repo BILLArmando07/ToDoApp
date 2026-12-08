@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- TARJETA INDIVIDUAL DE FILA DE LA LISTVIEW (item_tarea.xml) -->
+<!-- Criterio de Rúbrica: Diseño de Elementos de Lista -->
+<!-- Representa una tarjeta de tarea donde se muestran el título, categoría, prioridad y estado -->
+<TextView xmlns:android="http://schemas.android.com/apk/res/android"
+    android:layout_width="match_parent"
+    android:layout_height="wrap_content"
+    android:padding="16dp"
+    android:textSize="16sp"
+    android:textColor="@color/tinta"
+    android:background="@drawable/bg_campo" />

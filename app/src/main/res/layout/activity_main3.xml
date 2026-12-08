@@ -1,4 +1,6 @@
 <?xml version="1.0" encoding="utf-8"?>
+<!-- LAYOUT DE LA PANTALLA PRINCIPAL DE LISTA DE TAREAS (MainActivity3.kt) -->
+<!-- Criterio de Rúbrica: Listas de Datos, Vistas Vacías y Spinners de Filtrado -->
 <LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
     android:id="@+id/main"
     android:layout_width="match_parent"
@@ -75,6 +77,7 @@
             android:popupBackground="@color/pergamino" />
     </LinearLayout>
 
+    <!-- FrameLayout que superpone la ListView y la TextView de Estado Vacío -->
     <FrameLayout
         android:layout_width="match_parent"
         android:layout_height="0dp"
@@ -88,6 +91,7 @@
             android:divider="@android:color/transparent"
             android:dividerHeight="10dp" />
 
+        <!-- Vista vacía vinculada mediante lvTareas.emptyView = tvVacio -->
         <TextView
             android:id="@+id/tvVacio"
             android:layout_width="match_parent"

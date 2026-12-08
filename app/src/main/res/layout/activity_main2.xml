@@ -1,4 +1,6 @@
 <?xml version="1.0" encoding="utf-8"?>
+<!-- LAYOUT DE LA PANTALLA DE REGISTRO DE USUARIO (MainActivity2.kt) -->
+<!-- Criterio de Rúbrica: Formularios de Entrada y Diseño Responsivo -->
 <LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
     android:id="@+id/main"
     android:layout_width="match_parent"

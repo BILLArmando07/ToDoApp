@@ -1,4 +1,6 @@
 <?xml version="1.0" encoding="utf-8"?>
+<!-- LAYOUT DE LA PANTALLA DE CONFIGURACIONES (MainActivity5.kt) -->
+<!-- Criterio de Rúbrica: Preferencias de Usuario con DataStore y Selección de Idioma/Tema -->
 <LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
     android:id="@+id/main"
     android:layout_width="match_parent"
@@ -35,7 +37,7 @@
         android:textColor="@color/tinta"
         android:background="@drawable/bg_campo" />
 
-    <!-- Modo oscuro / claro -->
+    <!-- Modo de Tema (Oscuro / Claro / Doom) -->
     <Button
         android:id="@+id/btnCambiarTema"
         android:layout_width="match_parent"

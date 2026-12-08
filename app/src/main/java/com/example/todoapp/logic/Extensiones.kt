@@ -14,41 +14,40 @@ import android.widget.TextView
 import com.example.todoapp.MainActivity
 import com.example.todoapp.R
 
-// FUNCIÓN DE EXTENSIÓN: Permite navegar de vuelta al Login cerrando todas las actividades anteriores.
-// Explicación para el profe: "Intent.FLAG_ACTIVITY_CLEAR_TASK borra el historial de pantallas para que al presionar 'atrás' no regrese a la app".
+// FUNCIÓN DE EXTENSIÓN PARA NAVEGACIÓN
+// Redirige al usuario a la pantalla de Login (MainActivity) limpiando la pila de actividades.
+// ¿Por qué es importante FLAG_ACTIVITY_CLEAR_TASK?: Para que al presionar el botón físico "Atrás" de Android no regrese a las pantallas privadas de la app.
 fun Activity.irALogin() {
     val intent = Intent(this, MainActivity::class.java)
     intent.addFlags(Intent.FLAG_ACTIVITY_CLEAR_TASK or Intent.FLAG_ACTIVITY_NEW_TASK)
     startActivity(intent)
 }
 
-// ESTRUCTURA DE TEMAS Y COLORES:
-// 0 -> Modo Oscuro Clásico (#1F1812 Café Oscuro / #C9A227 Dorado)
-// 1 -> Modo Claro (#F5EBE0 Pergamino / #8C5311 Café Tinta)
-// 2 -> Avengers Doomsday Navideño (#0A2B1D Verde Esmeralda Doom + #D4AF37 Oro + #8B0000 Carmesí)
-// 3 -> GTA VI Vice City (#180E29 Púrpura Índigo + #FF007A Magenta Neón + #00F0FF Turquesa)
-
-// Aplica el tema seleccionado a nivel de vista (fondo, inputs, botones, tarjetas) en tiempo real.
+// ESTILIZADO DINÁMICO DE TEMAS
+// Criterio de Rúbrica: Preferencias con DataStore y Experiencia de Usuario (UI/UX)
+// Aplica en tiempo real la paleta de colores del tema seleccionado en DataStore:
+// 0 -> Modo Oscuro Clásico (#1F1812 Café Oscuro Cuero)
+// 1 -> Modo Claro (#F7EFE1 Pergamino Papel)
+// 2 -> Doom (#082116 Verde Esmeralda Doom + #D4AF37 Oro Metálico)
 fun Activity.aplicarTemaConfigurado() {
     val mainView = findViewById<View>(R.id.main) ?: return
     val tema = SessionManager(this).modoTema()
 
-    // Seleccionamos los colores según el tema activo
+    // Carga los 7 colores de la paleta según el tema activo
     val (bgCol, txtCol, campoBg, hintCol, btnBg, btnTxt, borderCol) = when (tema) {
-        3 -> Tuple7("#180E29", "#00F0FF", "#2A1647", "#B888CF", "#FF007A", "#FFFFFF", "#00F0FF") // GTA VI
-        2 -> Tuple7("#0A2B1D", "#FFD700", "#123E2A", "#8FBBA3", "#D4AF37", "#071F15", "#D4AF37") // Doom
-        1 -> Tuple7("#F5EBE0", "#1A1008", "#FFFFFF", "#755E47", "#8C5311", "#FFFFFF", "#8C5311") // Modo Claro
-        else -> Tuple7("#1F1812", "#F5EBE0", "#38291D", "#D0BCA0", "#C9A227", "#1A1008", "#C9A227") // Modo Oscuro
+        2 -> Tuple7("#082116", "#FFFFFF", "#103625", "#81B098", "#D4AF37", "#051A11", "#D4AF37") // Doom
+        1 -> Tuple7("#F7EFE1", "#1C1008", "#FFFFFF", "#755D46", "#7D480D", "#FFFFFF", "#7D480D") // Modo Claro
+        else -> Tuple7("#1F1812", "#FFF8EE", "#38291D", "#D0BCA0", "#C9A227", "#190F08", "#C9A227") // Modo Oscuro
     }
 
-    // 1. Cambia el color de fondo principal de la Activity
+    // Cambia el color de fondo de la Activity principal
     mainView.setBackgroundColor(Color.parseColor(bgCol))
 
-    // 2. Recorre recursivamente todas las vistas secundarias (botones, textos, inputs, spinners)
+    // Recorre de forma recursiva todo el árbol de vistas para personalizar botones, inputs y textos
     aplicarEstiloRecursivo(mainView as? ViewGroup, txtCol, campoBg, hintCol, btnBg, btnTxt, borderCol)
 }
 
-// Estructura de datos auxiliar para agrupar los 7 colores del tema
+// Estructura de datos interna para almacenar la tupla de 7 colores del tema activo
 private data class Tuple7(
     val bg: String,
     val txt: String,
@@ -59,7 +58,7 @@ private data class Tuple7(
     val borderCol: String
 )
 
-// Recorre recursivamente el árbol de vistas (ViewGroup) aplicando estilos dinámicos a cada tipo de control
+// Función recursiva que inspecciona y aplica estilos visuales a cada control hijo en la pantalla
 private fun aplicarEstiloRecursivo(
     parent: ViewGroup?,
     txtCol: String,
@@ -100,7 +99,7 @@ private fun aplicarEstiloRecursivo(
                 child.background = shape
             }
             is TextView -> {
-                // Evitamos cambiar los enlaces o botones especiales que tienen sus propios colores
+                // Respeta los colores especiales de enlaces de navegación e interactivos
                 if (child.id != R.id.tvIrRegistro && child.id != R.id.tvIrLogin && child.id != R.id.tvAjustes && child.id != R.id.tvCancelar) {
                     child.setTextColor(Color.parseColor(txtCol))
                 }
@@ -110,13 +109,12 @@ private fun aplicarEstiloRecursivo(
     }
 }
 
-// Devuelve el color de tarjeta para las filas de la lista de tareas en MainActivity3 según el tema activo
+// Retorna el par de colores (Fondo y Texto) para pintar individualmente cada tarjeta de la ListView en MainActivity3
 fun obtenerEstiloTarjetaTarea(context: Context): Pair<Int, Int> {
     val tema = SessionManager(context).modoTema()
     return when (tema) {
-        3 -> Pair(Color.parseColor("#2A1647"), Color.parseColor("#00F0FF")) // GTA 6 (Fondo Púrpura, Texto Turquesa)
-        2 -> Pair(Color.parseColor("#123E2A"), Color.parseColor("#FFD700")) // Doom (Fondo Verde Noche, Texto Oro)
-        1 -> Pair(Color.parseColor("#FFFFFF"), Color.parseColor("#1A1008")) // Claro (Fondo Blanco, Texto Oscuro)
-        else -> Pair(Color.parseColor("#38291D"), Color.parseColor("#F5EBE0")) // Oscuro (Fondo Café, Texto Pergamino)
+        2 -> Pair(Color.parseColor("#103625"), Color.parseColor("#FFFFFF")) // Doom (Verde Noche + Texto Blanco)
+        1 -> Pair(Color.parseColor("#FFFFFF"), Color.parseColor("#1C1008")) // Modo Claro (Blanco + Texto Tinta Oscura)
+        else -> Pair(Color.parseColor("#38291D"), Color.parseColor("#FFF8EE")) // Modo Oscuro (Café + Texto Pergamino)
     }
 }

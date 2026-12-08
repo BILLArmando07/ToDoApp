@@ -26,8 +26,11 @@ import com.example.todoapp.logic.UserRepository
 import com.example.todoapp.logic.aplicarTemaConfigurado
 import com.example.todoapp.logic.irALogin
 
+// PANTALLA DE CONFIGURACIONES Y AJUSTES DE LA APLICACIÓN
+// Criterio de la Rúbrica: Preferencias con DataStore (Temas e Idioma) y Notificaciones
 class MainActivity5 : AppCompatActivity() {
 
+    // Registra la solicitud del permiso POST_NOTIFICATIONS obligatorio para Android 13+ (API 33)
     private val pedirPermisoNotif = registerForActivityResult(
         ActivityResultContracts.RequestPermission()
     ) { concedido ->
@@ -65,7 +68,7 @@ class MainActivity5 : AppCompatActivity() {
 
         findViewById<TextView>(R.id.tvUsuario).text = "${usuario.nombre}\n${usuario.correo}"
 
-        // ---- Notificaciones ----
+        // ---- 1. PREFERENCIA DE NOTIFICACIONES ----
         val swNotif = findViewById<Switch>(R.id.swNotif)
         swNotif.isChecked = sesion.notificacionesActivas()
 
@@ -86,7 +89,7 @@ class MainActivity5 : AppCompatActivity() {
             }
         }
 
-        // ---- Modo de Tema (Oscuro / Claro / Doomsday Navideño / GTA VI Vice City) ----
+        // ---- 2. PREFERENCIA DE TEMAS VISUALES ----
         val btnCambiarTema = findViewById<Button>(R.id.btnCambiarTema)
         var temaActual = sesion.modoTema()
 
@@ -94,7 +97,6 @@ class MainActivity5 : AppCompatActivity() {
             btnCambiarTema.text = when (temaActual) {
                 0 -> getString(R.string.modo_claro)
                 1 -> getString(R.string.tema_doomsday)
-                2 -> getString(R.string.tema_gta6)
                 else -> getString(R.string.modo_oscuro)
             }
         }
@@ -102,7 +104,7 @@ class MainActivity5 : AppCompatActivity() {
         actualizarTextoTema()
 
         btnCambiarTema.setOnClickListener {
-            temaActual = (temaActual + 1) % 4
+            temaActual = (temaActual + 1) % 3
             sesion.guardarModoTema(temaActual)
             actualizarTextoTema()
             aplicarTemaConfigurado()
@@ -112,7 +114,7 @@ class MainActivity5 : AppCompatActivity() {
             )
         }
 
-        // ---- Idioma ----
+        // ---- 3. SELECCIÓN DE IDIOMA EN TIEMPO REAL ----
         val spIdioma = findViewById<Spinner>(R.id.spIdioma)
         val codigos = listOf("es", "en")
         spIdioma.adapter = ArrayAdapter(
@@ -130,6 +132,7 @@ class MainActivity5 : AppCompatActivity() {
             override fun onItemSelected(parent: AdapterView<*>?, view: View?, position: Int, id: Long) {
                 val codigoSeleccionado = codigos[position]
                 if (codigoSeleccionado != localeActual) {
+                    // Cambia el idioma de toda la app mediante AppCompatDelegate
                     AppCompatDelegate.setApplicationLocales(
                         LocaleListCompat.forLanguageTags(codigoSeleccionado)
                     )
@@ -138,10 +141,11 @@ class MainActivity5 : AppCompatActivity() {
             override fun onNothingSelected(parent: AdapterView<*>?) {}
         }
 
-        // ---- Restablecer configuración ----
+        // ---- 4. REQUISITO D8 DATASTORE: RESTABLECER CONFIGURACIÓN PREDETERMINADA ----
         findViewById<Button>(R.id.btnRestablecer).setOnClickListener {
-            sesion.restablecer()
+            sesion.restablecer() // Borra notificaciones, tema e idioma de DataStore sin cerrar sesión
 
+            // Quita temporalmente el listener para evitar disparar notificaciones falsas al resetear el Switch
             swNotif.setOnCheckedChangeListener(null)
             swNotif.isChecked = sesion.notificacionesActivas()
             swNotif.setOnCheckedChangeListener { _, activo ->
@@ -174,7 +178,7 @@ class MainActivity5 : AppCompatActivity() {
         }
 
         findViewById<Button>(R.id.btnCerrar).setOnClickListener {
-            sesion.cerrar()
+            sesion.cerrar() // Elimina el UUID del usuario en DataStore
             irALogin()
         }
     }

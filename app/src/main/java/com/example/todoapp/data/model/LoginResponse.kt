@@ -2,8 +2,8 @@ package com.example.todoapp.data.model
 
 import com.google.gson.annotations.SerializedName
 
-// Respuesta que el servidor devuelve cuando la autenticación es correcta o falla.
-// Contiene el token JWT para autorizar futuras peticiones de la API REST.
+// MODELO DTO SECUNDARIO PARA RESPUESTA DE AUTENTICACIÓN
+// Nota: La API REST actual del profesor no requiere autenticación por Bearer Token en los headers.
 data class LoginResponse(
     @SerializedName("token") val token: String? = null,
     @SerializedName("usuario") val usuario: Usuario? = null,
